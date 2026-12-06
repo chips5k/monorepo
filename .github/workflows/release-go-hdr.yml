@@ -1,0 +1,25 @@
+name: Release go-hdr
+
+on:
+  push:
+    tags:
+      - 'go-hdr-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: '.prototools'
+      - name: Build go-hdr binary
+        working-directory: repos/go-hdr
+        run: go build -ldflags="-s -w -H=windowsgui" -o go-hdr-windows-amd64.exe ./cmd/go-hdr
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: native/go-hdr/go-hdr-windows-amd64.exe

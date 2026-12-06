@@ -1,0 +1,10 @@
+{
+  "id": "go-llm-cli",
+  "title": "Go LLM CLI",
+  "summary": "Command-line interface in Go for interacting with local LLM inference servers.",
+  "category": "ai",
+  "stack": ["Go", "CLI", "LLM"],
+  "demoUrl": null,
+  "featured": false,
+  "repoPath": "repos/go-llm"
+}

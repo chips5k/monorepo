@@ -1,0 +1,38 @@
+# Dependencies & package managers
+node_modules/
+.pnpm-store/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build outputs
+dist/
+build/
+out/
+_site/
+.moon/cache/
+.turbo/
+*.exe
+*.bin
+
+# Env & secrets (never commit real secrets)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Godot
+.godot/
+*.import.cache
+
+# CMake / C++
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.bak

@@ -1,0 +1,23 @@
+$schema: https://moonrepo.dev/schemas/toolchain.json
+javascript:
+  packageManager: pnpm
+  inferTasksFromScripts: false
+  syncProjectWorkspaceDependencies: true
+typescript:
+  createMissingConfig: false
+  syncProjectReferences: false
+
+
+node:
+  version: ~26
+  syncVersionManagerConfig: nodenv
+
+
+pnpm:
+  version: latest
+
+
+go:
+  version: ^1.24.4
+  tidyOnChange: true
+  workspaces: true

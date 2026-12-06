@@ -1,0 +1,15 @@
+$schema: https://moonrepo.dev/schemas/workspace.json
+defaultProject: portfolio
+projects:
+- repos/*
+vcs:
+  client: git
+  defaultBranch: main
+  hooks:
+    pre-commit:
+    - moon run :format-check
+    - 'command -v gitleaks >/dev/null 2>&1 || { echo "ERROR: gitleaks is required but not installed in PATH." >&2; exit 1; }'
+    - gitleaks protect --staged --redact --verbose
+    commit-msg:
+    - pnpm exec commitlint --edit "$1"
+  sync: true

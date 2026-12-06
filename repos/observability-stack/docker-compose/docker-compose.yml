@@ -1,0 +1,72 @@
+services:
+  # --- Microservices ---
+  frontend:
+    image: sre-playground/docker-compose/frontend:latest
+    ports: [3000:3000]
+    build:
+      context: ./frontend
+    networks: ['sre-network']
+    depends_on:
+      - catalog
+      - order
+
+  catalog:
+    image: sre-playground/docker-compose/catalog:latest
+    ports: [5000:5000]
+    build:
+      context: ./catalog
+    networks: ['sre-network']
+
+  order:
+    image: sre-playground/docker-compose/order:latest
+    ports: [8080:8080]
+    build:
+      context: ./order
+    networks: ['sre-network']
+
+  # order-db:
+  #   image: postgres:15
+  #   environment:
+  #     POSTGRES_USER: user
+  #     POSTGRES_PASSWORD: pass
+  #     POSTGRES_DB: orders
+  #   networks: ["sre-network"]
+
+  # --- observability ---
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports: [9090:9090]
+    volumes:
+      - ./configs/prometheus:/etc/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    networks: ['sre-network']
+
+  blackbox-exporter:
+    image: prom/blackbox-exporter:latest
+    container_name: blackbox-exporter
+    ports:
+      - '9115:9115'
+    volumes:
+      - ./configs/prom-blackbox.yml:/etc/blackbox_exporter/config.yml
+    command:
+      - '--config.file=/etc/blackbox_exporter/config.yml'
+    networks: ['sre-network']
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports: [3001:3000]
+    volumes:
+      - ./volumes/grafana-storage:/var/lib/grafana
+      - ./configs/grafana/provisioning:/etc/grafana/provisioning
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    networks: ['sre-network']
+
+networks:
+  sre-network:
+    driver: bridge

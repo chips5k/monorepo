@@ -1,0 +1,12 @@
+go 1.27.0
+
+use (
+	./repos/advent-of-code/misc
+	./repos/go-booking-api
+	./repos/go-chip8-emulator
+	./repos/go-hdr
+	./repos/go-llm
+	./repos/gophercises
+	./repos/gophercises/link
+	./repos/observability-stack/docker-compose/order
+)

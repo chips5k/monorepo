@@ -1,0 +1,11 @@
+$schema: https://moonrepo.dev/schemas/project.json
+language: unknown
+layer: application
+stack: unknown
+tasks:
+  build:
+    command: pnpm run build
+    outputs:
+    - dist
+  test:
+    command: pnpm test

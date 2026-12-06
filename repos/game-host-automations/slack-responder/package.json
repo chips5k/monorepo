@@ -1,0 +1,10 @@
+{
+  "name": "game-host-automations-slack-responder",
+  "version": "1.0.0",
+  "description": "Slack slash command responder Lambda for game host automations",
+  "main": "app.js",
+  "dependencies": {
+    "@aws-sdk/client-lambda": "^3.750.0",
+    "@slack/bolt": "^4.2.0"
+  }
+}

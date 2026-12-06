@@ -1,0 +1,14 @@
+$schema: https://moonrepo.dev/schemas/project.json
+layer: application
+stack: frontend
+language: typescript
+tasks:
+  dev:
+    command: pnpm run dev
+    preset: server
+  build:
+    command: pnpm run build
+    outputs:
+      - dist
+  typecheck:
+    command: pnpm run typecheck

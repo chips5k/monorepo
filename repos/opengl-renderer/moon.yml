@@ -1,0 +1,6 @@
+$schema: https://moonrepo.dev/schemas/project.json
+language: typescript
+layer: application
+stack: frontend
+toolchains:
+  default: system

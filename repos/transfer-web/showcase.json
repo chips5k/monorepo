@@ -1,0 +1,10 @@
+{
+  "id": "transfer-game",
+  "title": "Transfer Game",
+  "summary": "Orbital mechanics simulation in HTML5 Canvas exploring Hohmann transfer trajectories and gravitational interactions.",
+  "category": "game-dev",
+  "stack": ["HTML5 Canvas", "JavaScript", "Physics"],
+  "demoUrl": "/demos/transfer-game/",
+  "featured": true,
+  "repoPath": "repos/transfer-web"
+}

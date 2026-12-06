@@ -1,0 +1,10 @@
+{
+  "id": "imagene-web",
+  "title": "Imagene Web",
+  "summary": "Interactive in-browser genetic programming studio that evolves mathematical expressions into procedural RGB imagery.",
+  "category": "web-demo",
+  "stack": ["React", "Redux", "Web Workers", "Genetic Programming"],
+  "demoUrl": "/demos/imagene-web/",
+  "featured": true,
+  "repoPath": "repos/imagene-web"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "imposterlab",
+  "title": "Imposterlab",
+  "summary": "10-foot TV streaming interface replica with full keyboard navigation and mocked media catalog API.",
+  "category": "web-demo",
+  "stack": ["React", "Styled Components", "Vite", "Mock API"],
+  "demoUrl": "/demos/imposterlab/",
+  "featured": true,
+  "repoPath": "repos/imposterlab"
+}

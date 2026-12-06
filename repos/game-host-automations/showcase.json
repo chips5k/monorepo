@@ -1,0 +1,10 @@
+{
+  "id": "game-host-automations",
+  "title": "Game Host Automations",
+  "summary": "On-demand AWS EC2/SSM game server orchestration via Slack & Discord ChatOps (AWS SAM).",
+  "category": "infra",
+  "stack": ["AWS SAM", "Lambda", "EC2/SSM", "Slack Bolt"],
+  "demoUrl": null,
+  "featured": false,
+  "repoPath": "repos/game-host-automations"
+}

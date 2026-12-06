@@ -1,0 +1,10 @@
+{
+  "id": "opengl-renderer",
+  "title": "OpenGL Renderer",
+  "summary": "3D C++/CMake OpenGL renderer with custom shaders and camera controls.",
+  "category": "game-dev",
+  "stack": ["C++", "OpenGL", "CMake"],
+  "demoUrl": null,
+  "featured": false,
+  "repoPath": "repos/opengl-renderer"
+}

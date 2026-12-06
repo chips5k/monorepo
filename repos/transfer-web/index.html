@@ -1,0 +1,518 @@
+<!doctype html>
+<html>
+  <head> </head>
+  <body>
+    <canvas id="game" height="600" width="800" style="border: 1px solid black"> </canvas>
+
+    <script>
+      var util = {
+        toDegrees: function (radians) {
+          return (radians * 180) / Math.PI;
+        },
+        toRadians: function (degrees) {
+          return (degrees * Math.PI) / 180;
+        },
+        inverseSquare: function (scalar) {
+          return 1 / Math.pow(scalar, 2);
+        },
+      };
+
+      document.addEventListener(
+        'DOMContentLoaded',
+        function (e) {
+          var canvas = document.getElementById('game');
+          var ctx = canvas.getContext('2d');
+          var canvasCenter = new Vector2d(canvas.width / 2, canvas.height / 2);
+
+          var camera = {
+            x: canvasCenter.x - 250000 * 2 - 2500 * 3 - 100 * 3,
+            y: -(canvasCenter.x - 250000 * 2 - 2500 * 3 - 100 * 3),
+            zoom: 0.05,
+          };
+
+          // var camera =  {
+          //     x: -150492307.6923074,
+          //     y: 150353846.15384635,
+          //     zoom: 0.0016
+          // };
+
+          var keyMap = {};
+          var mouseState = {
+            down: false,
+          };
+
+          window.addEventListener('keydown', function (e) {
+            keyMap[e.key] = true;
+          });
+
+          window.addEventListener('keyup', function (e) {
+            delete keyMap[e.key];
+          });
+
+          window.addEventListener('wheel', function (e) {
+            var increment = 0.0003;
+
+            camera.zoom += (e.wheelDelta / 120) * increment;
+            if (camera.zoom < 0.00001) {
+              camera.zoom = 0.00001;
+            }
+          });
+
+          window.addEventListener('mousedown', function (e) {
+            mouseState.down = true;
+          });
+
+          window.addEventListener('mousemove', function (e) {
+            if (mouseState.down) {
+              camera.x -= e.movementX / camera.zoom;
+              camera.y += e.movementY / camera.zoom;
+            }
+          });
+
+          window.addEventListener('mouseup', function () {
+            mouseState.down = false;
+          });
+
+          var player = new Particle(
+            'Player',
+            canvasCenter.x - 250000 * 2 - 2500 * 3 - 100 * 3,
+            canvasCenter.x - 250000 * 2 - 2500 * 3 - 100 * 3,
+            0.0001,
+            15,
+            new Vector2d(0, 0),
+            'pink',
+          );
+
+          var bodies = [
+            player,
+            new Particle(
+              'Sun',
+              canvasCenter.x,
+              canvasCenter.y,
+              1000,
+              250000,
+              new Vector2d(0, 0),
+              '#fcce00',
+            ),
+            new Particle(
+              'Earth',
+              canvasCenter.x - 250000 * 2 - 2500,
+              canvasCenter.y - 250000 * 2 - 2500,
+              100,
+              2500,
+              new Vector2d(0, 0),
+              'blue',
+            ),
+            new Particle(
+              'Moon',
+              canvasCenter.x - 250000 * 2 - 2500 * 3 - 100,
+              canvasCenter.x - 250000 * 2 - 2500 * 3 - 100,
+              5,
+              100,
+              new Vector2d(50, -50),
+              'white',
+            ),
+          ];
+
+          var start = performance.now();
+          var current = current;
+          var previous = start;
+          var accumulated = 0;
+          var fuel = 70;
+          var v = {
+            x: 0,
+            y: 0,
+          };
+
+          //Kick off main loop
+          loop();
+
+          function loop() {
+            //Queue up next render/loop call
+            window.requestAnimationFrame(loop);
+
+            //Grab current loop start time
+            current = performance.now();
+
+            //Calculate time accumulated since last loop (in millis)
+            accumulated += current - previous;
+
+            //While time is available (in increments of 16 milliseconds
+            //Simulate/process physics
+            while (accumulated >= 16) {
+              //Consume 16 milliseconds
+              accumulated -= 16;
+
+              //Rotate left
+              if (keyMap.hasOwnProperty('q')) {
+                player.heading.rotate(0.1).normalize();
+              }
+
+              //Rotate right
+              if (keyMap.hasOwnProperty('e')) {
+                player.heading.rotate(-0.1).normalize();
+              }
+
+              //Apply forward thrust
+              if (keyMap.hasOwnProperty('w') && fuel > 0) {
+                player.acceleration = Vector2d.multiply(player.heading, 1);
+                fuel -= 0.005;
+              }
+
+              //Apply reverse thrust
+              if (keyMap.hasOwnProperty('s') && fuel > 0) {
+                player.acceleration = Vector2d.multiply(Vector2d.invert(player.heading), 1);
+                fuel -= 0.005;
+              }
+
+              var count = 0;
+              for (var i of bodies) {
+                i.maxAcceleration = 0;
+                i.orbiting = false;
+                //Retrieve current/initial velocity and divide by milliseconds
+
+                for (var j of bodies) {
+                  //note - j.mass > i.mass
+                  //Objects are not affected by items with a smaller mass
+                  //This is to prevent suns etc.. being pulled and creating instability - unrealistic, but needed here
+                  if (j !== i && j.mass > i.mass) {
+                    var diff = Vector2d.subtract(j.position, i.position);
+                    var distance = diff.magnitude();
+
+                    if (distance < i.radius + j.radius) {
+                      var v = Vector2d.subtract(
+                        j.velocity().divide(j.mass),
+                        i.velocity().divide(i.mass),
+                      );
+
+                      i.acceleration.add(Vector2d.multiply(v, i.mass));
+
+                      //j.acceleration.add(Vector2d.multiply(v,j.mass));
+                    }
+
+                    //Setup a vector pointing from j to i (and normalize it into a unit vector)
+                    var dirVector = Vector2d.subtract(j.position, i.position);
+
+                    var dirMag = dirVector.magnitude();
+                    dirVector.divide(dirMag);
+
+                    //Calculate gravity based on mass of j and distance to i
+                    //Reduce gravity based on distance from source
+                    var g = 10000 * j.mass * util.inverseSquare(dirMag);
+                    i.acceleration.add(dirVector.multiply(g));
+
+                    if (Math.abs(g) > Math.abs(i.maxAcceleration)) {
+                      i.maxAcceleration = g;
+                      i.orbiting = j;
+                    }
+                  }
+                }
+
+                //i.acceleration.multiply(i.mass);
+                i.acceleration.multiply(0.16).multiply(0.16);
+                i.acceleration.add(i.velocity());
+
+                i.lastPosition = i.position.clone();
+                i.position.add(i.acceleration);
+                i.acceleration = new Vector2d(0, 0);
+              }
+            }
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.save();
+            ctx.translate(canvasCenter.x, canvasCenter.y);
+
+            ctx.scale(camera.zoom, camera.zoom);
+            ctx.translate(-canvasCenter.x, -canvasCenter.y);
+            ctx.translate(-camera.x, camera.y);
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (var i of bodies) {
+              ctx.strokeStyle = '#000';
+
+              ctx.beginPath();
+              ctx.ellipse(i.position.x, i.position.y, i.radius, i.radius, 0, 0, 2 * Math.PI);
+              ctx.closePath();
+              ctx.stroke();
+              ctx.fillStyle = i.colour;
+              ctx.fill();
+
+              var points = simulate(
+                50000,
+                i.ref,
+                bodies.map(function (b) {
+                  return b.clone();
+                }),
+                i.orbiting,
+              );
+
+              if (points.length) {
+                ctx.beginPath();
+                ctx.moveTo(points[0].x, points[0].i);
+                for (p of points) {
+                  if (i.orbiting) {
+                    p.add(i.orbiting.position);
+                  }
+                  ctx.lineTo(p.x, p.y);
+                }
+                ctx.strokeStyle = '#cccccc';
+                ctx.stroke();
+                ctx.closePath();
+              }
+            }
+
+            ctx.beginPath();
+            ctx.moveTo(player.position.x, player.position.y);
+            ctx.lineTo(
+              player.position.x + player.heading.x * player.radius,
+              player.position.y + player.heading.y * player.radius,
+            );
+            ctx.closePath();
+            ctx.strokeStyle = '#000';
+            ctx.stroke();
+
+            ctx.restore();
+
+            if (fuel < 0) {
+              fuel = 0;
+            }
+
+            ctx.fillStyle = 'white';
+            ctx.font = '30px Arial';
+            ctx.fillText('Fuel: ' + fuel.toFixed(2) + ' units', 10, 50);
+
+            ctx.font = '12px Arial';
+            ctx.fillText(
+              'Q/E to rotate, W/S to thrust, Mouse wheel to zoom, click + drag to pan',
+              canvas.width - 400,
+              48,
+            );
+
+            ctx.font = '12px Arial';
+            var currentOrbit = 'No Orbit ';
+            if (player.orbiting !== null) {
+              currentOrbit = 'Orbiting: ' + player.orbiting.ref;
+            }
+            ctx.fillText(currentOrbit, canvas.width - 400, canvas.height - 24);
+
+            ctx.closePath();
+            ctx.beginPath();
+            ctx.moveTo(40, canvas.height - 60);
+            ctx.lineTo(40 + player.heading.x * 25, canvas.height - 60 + player.heading.y * 25);
+            ctx.closePath();
+            ctx.strokeStyle = 'white';
+            ctx.stroke();
+
+            ctx.fillText('Heading', 20, canvas.height - 20);
+
+            previous = current;
+          }
+        },
+        false,
+      );
+
+      function simulate(accumulated, ref, bodies) {
+        var points = [];
+
+        var maxAcceleration = 0;
+        var orbiting = null;
+
+        while (accumulated >= 16) {
+          //Consume 16 milliseconds
+          accumulated -= 16;
+
+          var count = 0;
+          for (var i of bodies) {
+            //Retrieve current/initial velocity and divide by milliseconds
+
+            for (var j of bodies) {
+              //note - j.mass > i.mass
+              //Objects are not affected by items with a smaller mass
+              //This is to prevent suns etc.. being pulled and creating instability - unrealistic, but needed here
+              if (j !== i && j.mass > i.mass) {
+                var diff = Vector2d.subtract(j.position, i.position);
+                var distance = diff.magnitude();
+
+                if (distance < i.radius + j.radius) {
+                  var v = Vector2d.subtract(
+                    j.velocity().divide(j.mass),
+                    i.velocity().divide(i.mass),
+                  );
+
+                  i.acceleration.add(Vector2d.multiply(v, i.mass));
+
+                  //j.acceleration.add(Vector2d.multiply(v,j.mass));
+                }
+
+                //Setup a vector pointing from j to i (and normalize it into a unit vector)
+                var dirVector = Vector2d.subtract(j.position, i.position);
+
+                var dirMag = dirVector.magnitude();
+                dirVector.divide(dirMag);
+
+                //Calculate gravity based on mass of j and distance to i
+                //Reduce gravity based on distance from source
+                var g = 10000 * j.mass * util.inverseSquare(dirMag);
+                i.acceleration.add(dirVector.multiply(g));
+                if (i.ref === ref) {
+                  if (Math.abs(g) > Math.abs(maxAcceleration)) {
+                    maxAcceleration = g;
+                    orbiting = j;
+                  }
+                }
+              }
+            }
+
+            //i.acceleration.multiply(i.mass);
+            i.acceleration.multiply(0.16).multiply(0.16);
+            i.acceleration.add(i.velocity());
+
+            i.lastPosition = i.position.clone();
+            i.position.add(i.acceleration);
+            i.acceleration = new Vector2d(0, 0);
+
+            if (i.ref === ref) {
+              if (orbiting) {
+                points.push(Vector2d.subtract(i.position, orbiting.position));
+              } else {
+                points.push(i.position.clone());
+              }
+            }
+          }
+        }
+
+        return points;
+      }
+
+      function Particle(ref, x, y, mass, radius, acceleration, colour) {
+        this.ref = ref;
+        this.acceleration = acceleration;
+        this.position = new Vector2d(x, y);
+        this.lastPosition = new Vector2d(x, y);
+        this.heading = new Vector2d(0.5, 0.5);
+        this.mass = mass;
+        this.radius = radius;
+        this.colour = colour;
+        this.orbiting = null;
+        this.maxAcceleration = 0;
+      }
+
+      Particle.prototype.clone = function () {
+        var p = new Particle();
+        p.ref = this.ref;
+        p.mass = this.mass;
+        p.radius = this.radius;
+        p.position = this.position.clone();
+        p.lastPosition = this.lastPosition.clone();
+        p.heading = this.heading.clone();
+        p.acceleration = this.acceleration.clone();
+        return p;
+      };
+
+      Particle.prototype.velocity = function () {
+        return Vector2d.subtract(this.position, this.lastPosition);
+      };
+
+      function Vector2d(x, y) {
+        this.x = x;
+        this.y = y;
+      }
+
+      Vector2d.prototype.magnitude = function () {
+        return Math.sqrt(Math.pow(this.x, 2) + Math.pow(this.y, 2));
+      };
+
+      Vector2d.prototype.invert = function () {
+        this.x = -this.x;
+        this.y = -this.y;
+        return this;
+      };
+
+      Vector2d.invert = function (v) {
+        return new Vector2d(-v.x, -v.y);
+      };
+
+      Vector2d.prototype.clone = function () {
+        return new Vector2d(this.x, this.y);
+      };
+
+      Vector2d.prototype.add = function (v) {
+        this.x += v.x;
+        this.y += v.y;
+        return this;
+      };
+
+      Vector2d.add = function (v1, v2) {
+        return new Vector2d(v1.x + v2.x, v1.y + v2.y);
+      };
+
+      Vector2d.prototype.subtract = function (v) {
+        this.x - v.x;
+        this.y - v.y;
+        return this;
+      };
+
+      Vector2d.subtract = function (v1, v2) {
+        return new Vector2d(v1.x - v2.x, v1.y - v2.y);
+      };
+
+      Vector2d.prototype.normalize = function (v) {
+        this.divide(this.magnitude());
+        return this;
+      };
+
+      Vector2d.normalize = function (v) {
+        return Vector2d.divide(v, v.magnitude());
+      };
+
+      Vector2d.prototype.divide = function (scalar) {
+        this.x /= scalar;
+        this.y /= scalar;
+        return this;
+      };
+
+      Vector2d.divide = function (v, scalar) {
+        return new Vector2d(v.x / scalar, v.y / scalar);
+      };
+
+      Vector2d.prototype.multiply = function (scalar) {
+        this.x *= scalar;
+        this.y *= scalar;
+        return this;
+      };
+
+      Vector2d.multiply = function (v, scalar) {
+        return new Vector2d(v.x * scalar, v.y * scalar);
+      };
+
+      Vector2d.prototype.lookAt = function (v1, v2) {};
+
+      Vector2d.lookAt = function (v1, v2) {};
+
+      Vector2d.prototype.rotate = function (radians) {
+        var sin = Math.sin(radians);
+        var cos = Math.cos(radians);
+
+        this.x = this.x * cos - this.y * sin;
+        this.y = this.x * sin + this.y * cos;
+        return this;
+      };
+
+      Vector2d.rotate = function (v, radians) {
+        var sin = Math.sin(radians);
+        var cos = Math.cos(radians);
+
+        var x = v.x * cos - v.y * sin;
+        var y = v.x * sin + v.y * cos;
+
+        return new Vector2d(x, y);
+      };
+    </script>
+  </body>
+</html>

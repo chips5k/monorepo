@@ -1,0 +1,10 @@
+{
+  "id": "tmx-map-loader",
+  "title": "TMX Map Loader",
+  "summary": "Tiled (.tmx) XML tilemap parser with rigid-body collision and player movement prototype.",
+  "category": "game-dev",
+  "stack": ["JavaScript", "Tiled TMX", "HTML5 Canvas"],
+  "demoUrl": "/demos/tmx-map-loader/",
+  "featured": false,
+  "repoPath": "repos/tmx-map-loader"
+}

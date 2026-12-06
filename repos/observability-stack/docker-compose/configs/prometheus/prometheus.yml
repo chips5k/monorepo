@@ -1,0 +1,29 @@
+global:
+  scrape_interval: 5s
+
+rule_files:
+  - 'alerts.yml'
+
+scrape_configs:
+  - job_name: 'microservices'
+    static_configs:
+      - targets: ['frontend:3000', 'catalog:5000', 'order:8080']
+    # SRE PROTECTION:
+    sample_limit: 5000 # If the app sends >5000 series, Prometheus stops scraping it.
+    label_limit: 50 # Max labels allowed per metric.
+    label_name_length_limit: 64
+
+  - job_name: 'blackbox'
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets:
+          - http://frontend:3000/api/buy
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox-exporter:9115

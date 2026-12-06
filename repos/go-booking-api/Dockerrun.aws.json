@@ -1,0 +1,17 @@
+{
+  "AWSEBDockerrunVersion": "1",
+  "Authentication": {
+    "Bucket": "chips5k-docker",
+    "Key": ".dockercfg"
+  },
+  "Image": {
+    "Name": "chips5k/go-api:${tag}",
+    "Update": "true"
+  },
+  "Ports": [
+    {
+      "ContainerPort": "5000",
+      "HostPort": "80"
+    }
+  ]
+}

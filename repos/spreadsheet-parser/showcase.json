@@ -1,0 +1,10 @@
+{
+  "id": "spreadsheet-parser",
+  "title": "Spreadsheet Formula Parser",
+  "summary": "TypeScript CSV spreadsheet evaluator supporting nested cell references and arithmetic formulas.",
+  "category": "assessment",
+  "stack": ["TypeScript", "Vitest"],
+  "demoUrl": null,
+  "featured": false,
+  "repoPath": "repos/spreadsheet-parser"
+}

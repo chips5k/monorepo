@@ -1,0 +1,10 @@
+groups:
+  - name: blackbox_alerts
+    rules:
+      - alert: EndpointDown
+        expr: probe_success == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Endpoint {{ $labels.instance }} is down'

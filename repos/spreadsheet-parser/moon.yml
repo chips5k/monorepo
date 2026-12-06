@@ -1,0 +1,7 @@
+$schema: https://moonrepo.dev/schemas/project.json
+language: typescript
+layer: library
+stack: unknown
+tasks:
+  test:
+    command: pnpm exec vitest run

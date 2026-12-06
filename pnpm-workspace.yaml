@@ -1,0 +1,23 @@
+packages:
+  - 'repos/*'
+  - 'repos/tax-calculator/react-client'
+  - 'repos/game-host-automations/*'
+
+overrides:
+  node-fetch: ^2.7.0
+  tar: '>=8.0.2'
+
+allowBuilds:
+  esbuild: true
+  lefthook: true
+  aws-sdk: false
+  core-js: false
+  core-js-pure: false
+  cwebp-bin: false
+  electron-winstaller: false
+  es5-ext: false
+  gifsicle: false
+  mozjpeg: false
+  optipng-bin: false
+  pngquant-bin: false
+  uglifyjs-webpack-plugin: false

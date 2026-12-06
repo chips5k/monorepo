@@ -1,0 +1,10 @@
+{
+  "id": "canvas-engine",
+  "title": "Canvas Engine 2D",
+  "summary": "Lightweight TypeScript 2D game loop, sprite, and canvas rendering engine.",
+  "category": "game-dev",
+  "stack": ["TypeScript", "HTML5 Canvas"],
+  "demoUrl": "/demos/canvas-engine/",
+  "featured": false,
+  "repoPath": "repos/canvas-engine/2d"
+}

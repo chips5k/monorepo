@@ -1,0 +1,26 @@
+{
+  "name": "chips5k-monorepo",
+  "private": true,
+  "scripts": {
+    "prepare": "lefthook install",
+    "dev": "moon run portfolio:dev",
+    "build": "moon run :build",
+    "test": "moon run :test",
+    "lint": "eslint .",
+    "typecheck": "moon run :typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.0",
+    "@commitlint/config-conventional": "^19.8.0",
+    "@eslint/js": "^9.22.0",
+    "eslint": "^9.22.0",
+    "eslint-config-prettier": "^10.1.1",
+    "globals": "^16.0.0",
+    "lefthook": "^1.11.2",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1"
+  }
+}

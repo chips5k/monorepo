@@ -1,0 +1,8 @@
+node_modules/
+dist/
+build/
+_site/
+.moon/
+pnpm-lock.yaml
+repos/portfolio/src/generated/catalog.json
+repos/spreadsheet-parser/

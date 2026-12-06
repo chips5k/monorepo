@@ -1,0 +1,11 @@
+{
+  "id": "go-hdr",
+  "title": "Go HDR",
+  "summary": "Lightweight Windows desktop utility (Go + Fyne) to toggle HDR mode per monitor.",
+  "category": "native",
+  "stack": ["Go", "Fyne", "Windows API"],
+  "demoUrl": null,
+  "releaseUrl": "https://github.com/chips5k/chips5k.github.io/releases",
+  "featured": true,
+  "repoPath": "repos/go-hdr"
+}

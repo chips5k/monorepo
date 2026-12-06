@@ -1,0 +1,72 @@
+{
+  "name": "imposterlab",
+  "version": "0.1.0",
+  "private": true,
+  "main": "public/electron.js",
+  "homepage": "./",
+  "scripts": {
+    "dev": "concurrently -k \"BROWSER=none pnpm start\" \"pnpm electron\"",
+    "electron": "wait-on tcp:3000 && electron-forge start",
+    "start": "vite --port 3000",
+    "build": "vite build",
+    "test": "vitest run",
+    "package": "vite build && electron-forge package",
+    "make": "vite build && electron-forge make"
+  },
+  "dependencies": {
+    "electron-devtools-installer": "^4.0.0",
+    "electron-squirrel-startup": "^1.0.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^8.0.1",
+    "@electron-forge/maker-deb": "^8.0.1",
+    "@electron-forge/maker-rpm": "^8.0.1",
+    "@electron-forge/maker-squirrel": "^8.0.1",
+    "@electron-forge/maker-zip": "^8.0.1",
+    "@styled-icons/ionicons-sharp": "^10.18.0",
+    "@testing-library/jest-dom": "^5.11.4",
+    "@testing-library/react": "^11.1.0",
+    "@testing-library/user-event": "^12.1.10",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "electron": "^45.6.1",
+    "jsdom": "^31.0.1",
+    "jsonp": "^0.2.1",
+    "react": "^17.0.1",
+    "react-dom": "^17.0.1",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
+    "wait-on": "^9.5.1",
+    "web-vitals": "^0.2.4"
+  },
+  "config": {
+    "forge": {
+      "packagerConfig": {
+        "name": "Imposterlab"
+      },
+      "makers": [
+        {
+          "name": "@electron-forge/maker-squirrel",
+          "config": {
+            "name": "imposterlab"
+          }
+        },
+        {
+          "name": "@electron-forge/maker-zip",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "name": "@electron-forge/maker-deb",
+          "config": {}
+        },
+        {
+          "name": "@electron-forge/maker-rpm",
+          "config": {}
+        }
+      ]
+    }
+  }
+}
