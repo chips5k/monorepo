@@ -1,7 +1,8 @@
 $schema: 'https://moonrepo.dev/schemas/tasks.json'
 
 inheritedBy:
-  language: go
+  language:
+    - go
 
 tasks:
   format:
@@ -13,14 +14,10 @@ tasks:
       cache: false
       runInCI: false
 
+  # gofmt -l only *lists* unformatted files (exit 0), so fail explicitly.
   format-check:
-    command: 'gofmt'
-    args:
-      - '-l'
-      - '.'
+    script: 'files=$(gofmt -l .); test -z "$files" || { echo "Unformatted Go files: $files"; exit 1; }'
     inputs:
       - '**/*.go'
-      - 'go.mod'
-      - 'go.sum'
     options:
       cache: false

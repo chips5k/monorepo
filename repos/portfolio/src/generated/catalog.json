@@ -4,7 +4,11 @@
     "title": "CHIP-8 Emulator",
     "summary": "Terminal-based CHIP-8 virtual machine and opcode interpreter written in Go.",
     "category": "native",
-    "stack": ["Go", "tcell", "Emulation"],
+    "stack": [
+      "Go",
+      "tcell",
+      "Emulation"
+    ],
     "demoUrl": null,
     "featured": true,
     "repoPath": "repos/go-chip8-emulator"
@@ -14,7 +18,11 @@
     "title": "Go HDR",
     "summary": "Lightweight Windows desktop utility (Go + Fyne) to toggle HDR mode per monitor.",
     "category": "native",
-    "stack": ["Go", "Fyne", "Windows API"],
+    "stack": [
+      "Go",
+      "Fyne",
+      "Windows API"
+    ],
     "demoUrl": null,
     "releaseUrl": "https://github.com/chips5k/chips5k.github.io/releases",
     "featured": true,
@@ -25,7 +33,12 @@
     "title": "Imagene Web",
     "summary": "Interactive in-browser genetic programming studio that evolves mathematical expressions into procedural RGB imagery.",
     "category": "web-demo",
-    "stack": ["React", "Redux", "Web Workers", "Genetic Programming"],
+    "stack": [
+      "React",
+      "Redux",
+      "Web Workers",
+      "Genetic Programming"
+    ],
     "demoUrl": "/demos/imagene-web/",
     "featured": true,
     "repoPath": "repos/imagene-web"
@@ -35,7 +48,12 @@
     "title": "Imposterlab",
     "summary": "10-foot TV streaming interface replica with full keyboard navigation and mocked media catalog API.",
     "category": "web-demo",
-    "stack": ["React", "Styled Components", "Vite", "Mock API"],
+    "stack": [
+      "React",
+      "Styled Components",
+      "Vite",
+      "Mock API"
+    ],
     "demoUrl": "/demos/imposterlab/",
     "featured": true,
     "repoPath": "repos/imposterlab"
@@ -45,7 +63,11 @@
     "title": "Toy LLM From Scratch",
     "summary": "Transformer language model implemented from scratch in Python using uv.",
     "category": "ai",
-    "stack": ["Python", "uv", "Transformers"],
+    "stack": [
+      "Python",
+      "uv",
+      "Transformers"
+    ],
     "demoUrl": null,
     "featured": true,
     "repoPath": "repos/llm-from-scratch"
@@ -55,7 +77,11 @@
     "title": "Transfer Game",
     "summary": "Orbital mechanics simulation in HTML5 Canvas exploring Hohmann transfer trajectories and gravitational interactions.",
     "category": "game-dev",
-    "stack": ["HTML5 Canvas", "JavaScript", "Physics"],
+    "stack": [
+      "HTML5 Canvas",
+      "JavaScript",
+      "Physics"
+    ],
     "demoUrl": "/demos/transfer-game/",
     "featured": true,
     "repoPath": "repos/transfer-web"
@@ -65,7 +91,11 @@
     "title": "Booking CSV Uploader",
     "summary": "React drag-and-drop CSV booking importer and schedule conflict diary.",
     "category": "assessment",
-    "stack": ["React", "Vite", "Styled Components"],
+    "stack": [
+      "React",
+      "Vite",
+      "Styled Components"
+    ],
     "demoUrl": "/demos/booking-uploader/",
     "featured": false,
     "repoPath": "repos/booking-csv-uploader"
@@ -75,7 +105,10 @@
     "title": "Canvas Engine 2D",
     "summary": "Lightweight TypeScript 2D game loop, sprite, and canvas rendering engine.",
     "category": "game-dev",
-    "stack": ["TypeScript", "HTML5 Canvas"],
+    "stack": [
+      "TypeScript",
+      "HTML5 Canvas"
+    ],
     "demoUrl": "/demos/canvas-engine/",
     "featured": false,
     "repoPath": "repos/canvas-engine/2d"
@@ -85,7 +118,12 @@
     "title": "Game Host Automations",
     "summary": "On-demand AWS EC2/SSM game server orchestration via Slack & Discord ChatOps (AWS SAM).",
     "category": "infra",
-    "stack": ["AWS SAM", "Lambda", "EC2/SSM", "Slack Bolt"],
+    "stack": [
+      "AWS SAM",
+      "Lambda",
+      "EC2/SSM",
+      "Slack Bolt"
+    ],
     "demoUrl": null,
     "featured": false,
     "repoPath": "repos/game-host-automations"
@@ -95,7 +133,11 @@
     "title": "Go LLM CLI",
     "summary": "Command-line interface in Go for interacting with local LLM inference servers.",
     "category": "ai",
-    "stack": ["Go", "CLI", "LLM"],
+    "stack": [
+      "Go",
+      "CLI",
+      "LLM"
+    ],
     "demoUrl": null,
     "featured": false,
     "repoPath": "repos/go-llm"
@@ -105,7 +147,12 @@
     "title": "Math Solver",
     "summary": "Strongly-typed TypeScript mathematical expression lexer, AST parser, and Reverse Polish Notation (RPN) evaluator.",
     "category": "web-demo",
-    "stack": ["TypeScript", "AST", "RPN", "Vite"],
+    "stack": [
+      "TypeScript",
+      "AST",
+      "RPN",
+      "Vite"
+    ],
     "demoUrl": "/demos/math-solver/",
     "featured": false,
     "repoPath": "repos/math-solver"
@@ -115,7 +162,10 @@
     "title": "NN Carl",
     "summary": "From-scratch JavaScript neural network experiment for learning backpropagation.",
     "category": "ai",
-    "stack": ["JavaScript", "Neural Networks"],
+    "stack": [
+      "JavaScript",
+      "Neural Networks"
+    ],
     "demoUrl": null,
     "featured": false,
     "repoPath": "repos/nn-carl"
@@ -125,7 +175,11 @@
     "title": "OpenGL Renderer",
     "summary": "3D C++/CMake OpenGL renderer with custom shaders and camera controls.",
     "category": "game-dev",
-    "stack": ["C++", "OpenGL", "CMake"],
+    "stack": [
+      "C++",
+      "OpenGL",
+      "CMake"
+    ],
     "demoUrl": null,
     "featured": false,
     "repoPath": "repos/opengl-renderer"
@@ -135,7 +189,10 @@
     "title": "Spreadsheet Formula Parser",
     "summary": "TypeScript CSV spreadsheet evaluator supporting nested cell references and arithmetic formulas.",
     "category": "assessment",
-    "stack": ["TypeScript", "Vitest"],
+    "stack": [
+      "TypeScript",
+      "Vitest"
+    ],
     "demoUrl": null,
     "featured": false,
     "repoPath": "repos/spreadsheet-parser"
@@ -145,7 +202,11 @@
     "title": "Tax & Payslip Calculator",
     "summary": "Payee management and Australian tax/payslip generator built with React & Material UI.",
     "category": "assessment",
-    "stack": ["React", "Material UI", "Vite"],
+    "stack": [
+      "React",
+      "Material UI",
+      "Vite"
+    ],
     "demoUrl": "/demos/tax-calculator/",
     "featured": false,
     "repoPath": "repos/tax-calculator"
@@ -155,7 +216,11 @@
     "title": "TMX Map Loader",
     "summary": "Tiled (.tmx) XML tilemap parser with rigid-body collision and player movement prototype.",
     "category": "game-dev",
-    "stack": ["JavaScript", "Tiled TMX", "HTML5 Canvas"],
+    "stack": [
+      "JavaScript",
+      "Tiled TMX",
+      "HTML5 Canvas"
+    ],
     "demoUrl": "/demos/tmx-map-loader/",
     "featured": false,
     "repoPath": "repos/tmx-map-loader"

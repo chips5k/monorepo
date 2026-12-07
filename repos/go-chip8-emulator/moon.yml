@@ -3,5 +3,9 @@ language: go
 layer: application
 stack: systems
 tasks:
+  # Requires a chip8 ROM at ROMS/TANK (not committed — drop one in first).
+  dev:
+    command: go run .
+    preset: server
   test:
     command: go test ./...

@@ -2,3 +2,9 @@ $schema: https://moonrepo.dev/schemas/project.json
 language: python
 layer: application
 stack: unknown
+toolchains:
+  default: system
+tasks:
+  dev:
+    command: uv run python main.py
+    preset: server

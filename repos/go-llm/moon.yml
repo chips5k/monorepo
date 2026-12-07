@@ -3,5 +3,7 @@ language: go
 layer: application
 stack: backend
 tasks:
+  dev:
+    script: go run ./cmd/simple-nn -model model.json && go run ./cmd/fruit-classifier
   test:
     command: go test ./...

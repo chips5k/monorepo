@@ -1,11 +1,13 @@
 $schema: https://moonrepo.dev/schemas/project.json
-language: unknown
+language: typescript
 layer: application
 stack: unknown
 tasks:
+  dev:
+    script: pnpm run build && node dist/src/index.js
   build:
     command: pnpm run build
     outputs:
-    - dist
+      - dist
   test:
     command: pnpm test

@@ -1,1 +1,7 @@
-moon = "1.34.0"
+# Only moon is pinned here — CI's moonrepo/setup-toolchain installs from this
+# file. Language toolchains (node, pnpm, go) are pinned in
+# .moon/toolchains.yml and installed by moon. gitleaks is NOT proto-managed:
+# install it locally (brew install gitleaks or
+# https://github.com/gitleaks/gitleaks/releases) — the pre-commit hook and CI
+# (gitleaks-action) require it.
+moon = "~2.6"

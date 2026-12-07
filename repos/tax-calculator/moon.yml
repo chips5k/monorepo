@@ -1,4 +1,14 @@
 $schema: https://moonrepo.dev/schemas/project.json
-language: unknown
+language: javascript
 layer: application
-stack: unknown
+stack: backend
+tasks:
+  dev:
+    command: pnpm run dev
+    preset: server
+  build:
+    command: pnpm run build-client
+    outputs:
+      - react-client/build
+  test:
+    command: pnpm test

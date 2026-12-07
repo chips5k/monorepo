@@ -3,7 +3,16 @@ language: go
 layer: application
 stack: systems
 tasks:
-  test:
-    command: go test ./...
+  # Windows utility (toggles HDR per monitor, Fyne GUI + cgo deps).
+  # Build/test are local-only: CI runners lack the system GLFW headers.
+  dev:
+    command: go run ./cmd/go-hdr
+    preset: server
   build:
     command: go build ./cmd/go-hdr
+    options:
+      runInCI: false
+  test:
+    command: go test ./...
+    options:
+      runInCI: false

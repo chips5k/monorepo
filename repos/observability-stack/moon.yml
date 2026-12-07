@@ -1,0 +1,10 @@
+$schema: https://moonrepo.dev/schemas/project.json
+language: go
+layer: application
+stack: infrastructure
+toolchains:
+  default: system
+tasks:
+  dev:
+    script: docker compose -f docker-compose/docker-compose.yml up
+    preset: server

@@ -1,0 +1,15 @@
+$schema: https://moonrepo.dev/schemas/project.json
+language: go
+layer: application
+stack: unknown
+tasks:
+  dev:
+    command: go run ./cyoa/cmd -json cyoa/gopher.json
+    preset: server
+  # Only link/ has tests; the root module has none (go 1.27 errors on
+  # "no tests found"). link's TestFunc is a WIP stub that fails by design,
+  # so this task is excluded from CI until implemented.
+  test:
+    script: cd link && go test ./...
+    options:
+      runInCI: false

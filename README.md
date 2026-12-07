@@ -8,62 +8,70 @@ Polyglot monorepo for portfolio projects, web demos, Go tools, systems labs, and
 
 ```text
 .
-├── .moon/                  # Moon workspace & toolchain config (proto-pinned)
+├── .moon/                  # Moon workspace config, toolchain pins, inherited tasks, git hooks
 ├── .github/workflows/      # CI, GitHub Pages deploy, security, and release workflows
 ├── repos/                  # All projects and exercises (flat under repos/*)
 │   ├── portfolio/          # React + Vite portfolio site (formerly showcase)
-│   ├── 2d-canvas-engine/   # Individual projects & demos
+│   ├── canvas-engine-2d/   # Individual projects & demos
 │   ├── ...
 │   └── transfer-web/
 ├── scripts/
 │   ├── generate-catalog.mjs  # Scans for showcase.json -> repos/portfolio/src/generated/catalog.json
 │   └── assemble-pages.mjs    # Combines portfolio dist + project demos into _site/
+├── docs/moon.md            # How this monorepo works with moon (read me!)
 ├── go.work                 # Multi-module Go workspace
+├── moon.yml                # Root-level moon project (repo-wide prettier tasks)
 ├── package.json            # Root pnpm scripts
 ├── pnpm-workspace.yaml     # JS/TS workspace packages
-├── lefthook.yml            # Local git hooks (commitlint, prettier, gitleaks)
-└── .prototools             # Pinned tool versions (node, pnpm, go, python, uv, moon)
+└── .prototools             # Pins moon (installed by CI's setup-toolchain)
 ```
 
 ---
 
 ## Quick Start
 
-1. **Install pinned tools** (optional if using [proto](https://moonrepo.dev/proto)):
+1. **Install toolchains** (node, pnpm, go — downloaded by moon, no manual installs):
    ```bash
-   proto install
+   moon setup
    ```
-2. **Install JS dependencies** (also installs `lefthook` git hooks via `prepare`):
+2. **Secret scanner** (used by the pre-commit hook; CI enforces via gitleaks-action):
+   ```bash
+   brew install gitleaks
+   # (or download from https://github.com/gitleaks/gitleaks/releases)
+   ```
+3. **Install JS dependencies**:
    ```bash
    pnpm install
    ```
-3. **Run the portfolio site locally** (regenerates `catalog.json` + starts Vite):
+4. **Run the portfolio site locally** (regenerates `catalog.json` + starts Vite):
    ```bash
    pnpm dev
    # or directly via moon:
    moon run portfolio:dev
    ```
 
+Git hooks are installed automatically by moon (`moon sync hooks` regenerates them; git's `core.hooksPath` points at `.moon/hooks/`).
+
 ---
 
 ## Using Moon
 
-Moon discovers every folder under `repos/*` that has a `moon.yml` (see `.moon/workspace.yml`). Tasks are explicitly defined in each project's `moon.yml` (`inferTasksFromScripts: false` in `.moon/toolchain.yml`).
+Moon discovers every folder under `repos/*` that has a `moon.yml` (see `.moon/workspace.yml`), plus the repo root itself (`moon.yml`, project id `root`). Tasks are explicitly defined in each project's `moon.yml` (`inferTasksFromScripts: false` in `.moon/toolchains.yml`). Formatting runs **once from the root project** (`moon run root:format`) so root configs and ignore files apply repo-wide; Go projects additionally inherit a `gofmt` task from `.moon/tasks/gofmt.yml`.
 
 ### Common Commands
 
-| Command                     | What it does                                                                         |
-| --------------------------- | ------------------------------------------------------------------------------------ |
-| `moon run portfolio:dev`    | Regenerates catalog and starts the portfolio Vite dev server                         |
-| `moon run portfolio:build`  | Regenerates catalog and builds `repos/portfolio/dist`                                |
-| `moon run <project>:<task>` | Run a task on one project (e.g. `moon run go-hdr:test`, `moon run math-solver:lint`) |
-| `moon run :build`           | Run `build` across **all** projects that define a `build` task                       |
-| `moon run :test`            | Run `test` across all projects that define `test`                                    |
-| `moon run :lint`            | Run `lint` across all projects that define `lint`                                    |
-| `moon run :typecheck`       | Run `typecheck` across all projects that define `typecheck`                          |
-| `moon ci`                   | Run affected checks/builds based on git diff against `main`                          |
-| `moon project <name>`       | Inspect a project's configured tasks, dependencies, and paths                        |
-| `moon query projects`       | List all projects Moon sees in the workspace                                         |
+| Command                     | What it does                                                                           |
+| --------------------------- | -------------------------------------------------------------------------------------- |
+| `moon run portfolio:dev`    | Regenerates catalog and starts the portfolio Vite dev server                           |
+| `moon run portfolio:build`  | Regenerates catalog and builds `repos/portfolio/dist`                                  |
+| `moon run <project>:<task>` | Run a task on one project (e.g. `moon run go-hdr:test`, `moon run tax-calculator:dev`) |
+| `moon run :build`           | Run `build` across **all** projects that define a `build` task                         |
+| `moon run :test`            | Run `test` across all projects that define `test`                                      |
+| `moon run :typecheck`       | Run `typecheck` across all projects that define `typecheck`                            |
+| `moon run :format-check`    | Prettier (root) + gofmt (Go projects) — what the pre-commit hook runs                  |
+| `moon ci`                   | Run affected checks/builds based on git diff against `main`                            |
+| `moon project <name>`       | Inspect a project's configured tasks, dependencies, and paths                          |
+| `moon query projects`       | List all projects Moon sees in the workspace                                           |
 
 Root `package.json` also exposes shortcuts (`pnpm dev`, `pnpm build`, `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm format`, `pnpm format:check`).
 
@@ -117,12 +125,14 @@ Add a `showcase.json` in `repos/<project-name>/showcase.json`:
 
 ## Automations & CI/CD
 
-### Local Git Hooks (`lefthook.yml`)
+### Local Git Hooks (moon-managed)
+
+Hooks are configured in `.moon/workspace.yml` (`vcs.hooks`) and synced into `.moon/hooks/` by moon; see `docs/moon.md` for details.
 
 - **`commit-msg`:** Enforces conventional commits via `commitlint` (`commitlint.config.mjs`). Allowed scopes: `portfolio`, `repos`, `ci`, `deps`, `security`, `docs`, `root`.
-- **`pre-commit` (parallel):**
-  - Runs `gitleaks protect --staged` if `gitleaks` is installed locally.
-  - Runs `prettier --check` on staged `.js/.jsx/.ts/.tsx/.mjs/.json/.md/.yml/.yaml/.css` files.
+- **`pre-commit`:**
+  - Runs `moon run :format-check` (prettier at the root + gofmt per Go project).
+  - Runs `gitleaks protect --staged` (fails the commit if `gitleaks` isn't installed).
 
 ### GitHub Actions (`.github/workflows/`)
 

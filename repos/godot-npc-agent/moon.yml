@@ -1,0 +1,10 @@
+$schema: https://moonrepo.dev/schemas/project.json
+language: unknown
+layer: application
+stack: systems
+toolchains:
+  default: system
+tasks:
+  dev:
+    command: godot --path .
+    preset: server

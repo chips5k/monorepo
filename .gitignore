@@ -36,3 +36,6 @@ CMakeCache.txt
 Thumbs.db
 *.swp
 *.bak
+
+# go-llm: generated model weights from the dev task
+repos/go-llm/model.json

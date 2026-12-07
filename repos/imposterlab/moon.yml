@@ -1,5 +1,5 @@
 $schema: https://moonrepo.dev/schemas/project.json
-language: python
+language: javascript
 layer: application
 stack: unknown
 tasks:
@@ -8,6 +8,6 @@ tasks:
   build:
     command: pnpm run build
     outputs:
-    - build
+      - build
   test:
     command: pnpm test

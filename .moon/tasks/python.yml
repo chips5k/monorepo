@@ -1,0 +1,21 @@
+$schema: 'https://moonrepo.dev/schemas/tasks.json'
+
+# Python formatting via ruff (black-compatible), run through uvx so no
+# project-level dependency changes are needed. Prettier never touches .py.
+inheritedBy:
+  language:
+    - python
+
+tasks:
+  format:
+    command: 'uvx ruff format .'
+    options:
+      cache: false
+      runInCI: false
+
+  format-check:
+    command: 'uvx ruff format --check .'
+    inputs:
+      - '**/*.py'
+    options:
+      cache: false

@@ -1,0 +1,39 @@
+$schema: https://moonrepo.dev/schemas/project.json
+language: javascript
+layer: application
+stack: infrastructure
+# Root-level project: owns repo-wide concerns (formatting all files including
+# root configs, which no repos/* project covers). Inherited tasks are
+# disabled so nothing greedy (per-project gofmt etc.) applies here.
+workspace:
+  inheritedTasks:
+    include: []
+tasks:
+  format:
+    command: 'pnpm'
+    args:
+      - exec
+      - prettier
+      - '--write'
+      - '.'
+    # Repo-wide inputs so moon ci's affected tracking always schedules this
+    # (root tasks default to no inputs, which makes them never "affected").
+    # node_modules is excluded because custom inputs override moon's defaults.
+    inputs:
+      - '**/*'
+      - '!**/node_modules/**'
+    options:
+      cache: false
+      runInCI: false
+  format-check:
+    command: 'pnpm'
+    args:
+      - exec
+      - prettier
+      - '--check'
+      - '.'
+    inputs:
+      - '**/*'
+      - '!**/node_modules/**'
+    options:
+      cache: false

@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version-file: '.prototools'
+          go-version-file: 'go.work'
       - name: Build go-hdr binary
         working-directory: repos/go-hdr
         run: go build -ldflags="-s -w -H=windowsgui" -o go-hdr-windows-amd64.exe ./cmd/go-hdr

@@ -1,0 +1,9 @@
+$schema: https://moonrepo.dev/schemas/project.json
+language: go
+layer: application
+stack: unknown
+tasks:
+  dev:
+    script: 'for d in day-*/; do echo "== $d"; (cd "$d" && go run main.go) || echo "FAILED $d"; done'
+  test:
+    script: cd misc && go test ./...

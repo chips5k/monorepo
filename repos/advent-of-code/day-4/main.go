@@ -104,7 +104,7 @@ func main_part_1() {
 
 }
 
-func main_part)2() {
+func main_part_2() {
 
 	f, err := os.Open("input")
 

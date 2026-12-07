@@ -1,6 +1,17 @@
 $schema: https://moonrepo.dev/schemas/project.json
-language: typescript
+language: cplusplus
 layer: application
-stack: frontend
+stack: systems
 toolchains:
   default: system
+tasks:
+  # Requires system GLFW/GLM dev packages (see README); CI runners lack them.
+  build:
+    script: cmake -B build . && cmake --build build
+    outputs:
+      - build
+    options:
+      runInCI: false
+  dev:
+    script: cmake --build build && ./build/opengl-renderer
+    preset: server

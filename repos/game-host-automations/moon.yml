@@ -1,4 +1,9 @@
 $schema: https://moonrepo.dev/schemas/project.json
-language: unknown
+language: javascript
 layer: application
 stack: infrastructure
+tasks:
+  # Lambda handlers can't "run" without AWS creds + SAM local; this is the
+  # closest safe local check (syntax-validates each handler).
+  check:
+    script: 'for app in server-manager/app.js slack-responder/app.js; do node --check "$app" && echo "OK $app"; done'
