@@ -1,26 +1,39 @@
 import { readFileSync } from 'node:fs';
 
-const makeLetterArray = () => new Array(25).fill('').map((_, i) => String.fromCharCode(i + 65));
+const makeLetterArray = () => new Array(26).fill('').map((_, i) => String.fromCharCode(i + 65));
 
-const resolveReference = (p: string, grid: string[][][], letters: string[]) => {
-  const pos = refToIndex(p, letters);
+const resolveCellRef = (
+  grid: string[][][],
+  letters: string[],
+  pendingReferences: Set<string>,
+  ref: string,
+): string => {
+  const pos = refToIndex(letters, ref);
 
-  if (pos) {
-    if (pos[0] !== undefined && pos[1] !== undefined) {
-      const resolved = grid[pos[0]]?.[pos[1]];
-      if (resolved !== undefined) {
-        return resolved;
-      }
-    }
-    return ['#ERR'];
+  if (!pos) {
+    return ref;
   }
 
-  return [p];
+  const cell = grid[pos[0]]?.[pos[1]];
+  if (cell === undefined) {
+    return '#OOB';
+  }
+
+  const key = ref.toUpperCase();
+  if (pendingReferences.has(key)) {
+    return '#REF';
+  }
+
+  pendingReferences.add(key);
+  const value = evaluateExpression(grid, letters, pendingReferences, cell);
+  pendingReferences.delete(key);
+  return value;
 };
 
-const refToIndex = (r: string, letters: string[]) => {
-  if (letters.includes(r.charAt(0).toUpperCase())) {
-    const tokens = r.split('');
+const refToIndex = (letters: string[], ref: string) => {
+  const upper = ref.toUpperCase();
+  if (letters.includes(upper.charAt(0))) {
+    const tokens = upper.split('');
     let foundSeparator = false;
 
     const alpha = [];
@@ -36,12 +49,16 @@ const refToIndex = (r: string, letters: string[]) => {
       }
     }
 
-    return [
-      alpha.reduce((p, c, i) => {
-        return p + letters.indexOf(c) + i * letters.length;
-      }, 0),
-      parseInt(tokens.join(''), 10) - 1,
-    ];
+    const row = parseInt(tokens.join(''), 10);
+    if (isNaN(row)) {
+      return null;
+    }
+
+    const col = alpha.reduce((p, c, i) => {
+      return p + letters.indexOf(c) + i * letters.length;
+    }, 0);
+
+    return [row - 1, col] as [number, number];
   }
 
   return null;
@@ -65,97 +82,83 @@ const parseInputToGrid = (inputCsv: string) => {
   return g;
 };
 
-const resolveCell = (cell: string[], grid: string[][][], letters: string[]) => {
+const evaluateExpression = (
+  grid: string[][][],
+  letters: string[],
+  pendingReferences: Set<string>,
+  expression: string[],
+): string => {
   const operators = ['+', '-', '/', '*'];
+  const evalStack: number[] = [];
 
-  // clone to avoid modifying ref
-  const stack = [...cell];
-
-  // work through the expression until we are left with a single result
-  while (stack.length > 1) {
-    // subprocess to locate first operator, e.g in cases lik 1 2 + 3 4 +, we have intermediate steps like 3 3 4 + that need to be handled
-    const evalStack = [];
-    let operator = '';
-    while (operator === '' && stack.length > 0) {
-      const n = stack.shift();
-      if (n === undefined) {
+  for (const token of expression) {
+    if (operators.includes(token)) {
+      const b = evalStack.pop();
+      const a = evalStack.pop();
+      if (a === undefined || b === undefined) {
         return '#ERR';
       }
 
-      if (operator === '' && operators.includes(n)) {
-        operator = n;
-      } else {
-        const resolved = resolveReference(n, grid, letters);
-        let result = resolved[0];
-        if (resolved.length > 1) {
-          result = resolveCell(resolved, grid, letters);
-        }
-        evalStack.push(parseFloat(result || ''));
+      switch (token) {
+        case '+':
+          evalStack.push(a + b);
+          break;
+        case '-':
+          evalStack.push(a - b);
+          break;
+        case '/':
+          evalStack.push(a / b);
+          break;
+        case '*':
+          evalStack.push(a * b);
+          break;
       }
+    } else {
+      const result = resolveCellRef(grid, letters, pendingReferences, token);
+      const value = parseFloat(result);
+
+      if (isNaN(value)) {
+        return result.startsWith('#') ? result : '#ERR';
+      }
+
+      evalStack.push(value);
     }
-
-    if (!operators.includes(operator)) {
-      return '#ERR';
-    }
-
-    const b = evalStack.pop() || NaN;
-    const a = evalStack.pop() || NaN;
-
-    let result = NaN;
-    switch (operator) {
-      case '+':
-        result = a + b;
-        break;
-      case '-':
-        result = a - b;
-        break;
-      case '/':
-        result = a / b;
-        break;
-      case '*':
-        result = a * b;
-        break;
-    }
-
-    if (isNaN(result)) {
-      return '#ERR';
-    }
-
-    evalStack.unshift(result);
-
-    stack.unshift(...evalStack.map((n) => n.toString()));
   }
 
-  const result = stack.pop();
-
-  return result;
+  return evalStack.length === 1 ? String(evalStack[0]) : '#ERR';
 };
 
-const resolveGrid = (grid: string[][][]) => {};
+const evaluateGrid = (letters: string[], grid: string[][][]) => {
+ 
+  const evalCell = evaluateExpression.bind(null, grid, letters, new Set());
 
-function parseAndResolveCsv(inputFile: string) {
-  const input = readFileSync(inputFile, 'utf-8');
+  const format = (cell: string[]) => {
+    const value = evalCell(cell);
+    const n = parseFloat(value);
 
-  const letters = makeLetterArray();
-  const grid = parseInputToGrid(input);
+    return isNaN(n) ? value : parseFloat(n.toFixed(5)).toString();
+  };
 
-  const resolved = resolveGrid(structuredClone(grid));
+  return grid.map((row) => row.map(format));
+};
 
-  console.log('Input Unresolved Grid:');
-  console.log(grid);
-  console.log('Output Resolved Grid:');
-  console.log(resolved);
+function parseAndEvaluateCsv(csvData: string) {
+  return evaluateGrid(makeLetterArray(), parseInputToGrid(csvData));
 }
 
 if (import.meta.main) {
-  parseAndResolveCsv('data/test-1-input.csv');
+  const csvData = readFileSync('data/test-1-input.csv', 'utf-8');
+  console.log('Input unevaluated grid:');
+  console.log(parseInputToGrid(csvData));
+  console.log('Output evaluated grid:');
+  console.log(parseAndEvaluateCsv(csvData));
 }
 
 export {
   parseInputToGrid,
   refToIndex,
-  resolveCell,
-  resolveReference,
-  resolveGrid,
-  parseAndResolveCsv,
+  resolveCellRef,
+  evaluateExpression,
+  evaluateGrid,
+  parseAndEvaluateCsv,
 };

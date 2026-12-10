@@ -6,8 +6,6 @@ tasks:
   dev:
     command: pnpm run dev
     preset: server
-  # Legacy project: 3 of 19 tests currently fail; excluded from CI until
-  # fixed. Run locally with `moon run spreadsheet-parser:test`.
   test:
     command: pnpm exec vitest run
     options:

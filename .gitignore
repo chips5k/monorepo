@@ -1,5 +1,6 @@
 # Dependencies & package managers
 node_modules/
+.vitest/
 .pnpm-store/
 .venv/
 venv/

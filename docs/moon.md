@@ -208,5 +208,5 @@ Moon keeps both in sync (`go.work sync`, workspace dependency installs).
 
 ## Known shortcuts (deliberate)
 
-- `shortcut: spreadsheet-parser (3/19 failing tests) and gophercises (WIP TestFunc) are CI-excluded; remove runInCI:false when fixed`
+- `shortcut: gophercises (WIP TestFunc) is CI-excluded; remove runInCI:false when fixed`
 - `shortcut: go-hdr/opengl-renderer need system GLFW; CI-excluded until a deps step is added to workflows`
