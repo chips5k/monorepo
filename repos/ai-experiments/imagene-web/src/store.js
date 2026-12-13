@@ -6,9 +6,14 @@ import reducers from './reducers';
 
 import persistState from 'redux-localstorage';
 
+// The demo is mounted at /demos/imagene-web/ on the bare domain and
+// /monorepo/demos/imagene-web/ on project pages — derive the basename
+// from wherever it is actually served instead of hardcoding a host.
+const basename = window.location.pathname.match(/^(.*imagene-web\/)/)?.[1] ?? '';
+
 // Create a history of your choosing (we're using a browser history in this case)
 export const history = createHistory({
-  basename: process.env.PUBLIC_URL,
+  basename,
 });
 
 // Build the middleware for intercepting and dispatching navigation actions
