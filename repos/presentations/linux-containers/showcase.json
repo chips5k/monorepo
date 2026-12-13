@@ -1,7 +1,7 @@
 {
   "id": "linux-containers",
-  "title": "Linux & Containers from First Principles",
-  "summary": "Workshop and technical talk showing how Linux containers work via native kernel primitives — chroot, namespaces and cgroups — rather than Docker magic.",
+  "title": "Linux & Containers: A Practical Deep Dive",
+  "summary": "Hands-on workshop and talk building a working Linux container using chroot, namespaces and cgroups, no Docker required.",
   "stack": ["Linux", "Shell", "namespaces", "cgroups"],
   "featured": false,
   "repoPath": "repos/presentations/linux-containers"
