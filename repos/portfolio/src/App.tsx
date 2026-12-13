@@ -18,13 +18,14 @@ interface ProjectItem {
 // Folder groupings (repos/<category>/<project>) are the site's sections;
 // generate-catalog.mjs derives each item's category from that folder.
 const CATEGORIES = [
-  { key: 'all', label: 'All Projects' },
+  { key: 'featured', label: 'Featured' },
   { key: 'interviews', label: 'Interviews & Take-homes' },
   { key: 'kata', label: 'Kata & Practice' },
   { key: 'ai-experiments', label: 'AI Experiments' },
   { key: 'game-dev', label: 'Game Dev & Graphics' },
   { key: 'tools-and-infra', label: 'Tools & Infra' },
   { key: 'presentations', label: 'Presentations' },
+  { key: 'all', label: 'All Projects' },
 ];
 
 const categoryLabel = (key: string) =>
@@ -79,7 +80,7 @@ const LinkedInIcon = () => (
 );
 
 export default function App() {
-  const [category, setCategory] = useState('all');
+  const [category, setCategory] = useState('featured');
   const [query, setQuery] = useState('');
   const [showTop, setShowTop] = useState(false);
 
@@ -95,7 +96,11 @@ export default function App() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return items.filter((item) => {
-      if (category !== 'all' && item.category !== category) return false;
+      if (category === 'featured') {
+        if (!item.featured) return false;
+      } else if (category !== 'all' && item.category !== category) {
+        return false;
+      }
       if (!q) return true;
       return (
         item.title.toLowerCase().includes(q) ||
@@ -105,14 +110,15 @@ export default function App() {
     });
   }, [items, category, query]);
 
-  const featured = filtered.filter((item) => item.featured);
-  const rest = filtered.filter((item) => !item.featured);
-
-  // One section per folder category in CATEGORIES order; folders added
-  // later still render (hyphens swapped for spaces) instead of vanishing.
+  // Featured tab renders one flat grid. Category tabs and All render one
+  // section per folder, with featured cards inline rather than split out;
+  // folders added later still show up instead of vanishing.
   const sections = [
-    ...CATEGORIES.filter((c) => c.key !== 'all' && rest.some((item) => item.category === c.key)),
-    ...[...new Set(rest.map((item) => item.category))]
+    ...CATEGORIES.filter(
+      (c) =>
+        c.key !== 'featured' && c.key !== 'all' && filtered.some((item) => item.category === c.key),
+    ),
+    ...[...new Set(filtered.map((item) => item.category))]
       .filter((key) => !CATEGORIES.some((c) => c.key === key))
       .map((key) => ({ key, label: categoryLabel(key) })),
   ];
@@ -217,21 +223,18 @@ export default function App() {
           />
         </section>
 
-        {featured.length > 0 && (
-          <>
-            <h2 className="section-title">Featured</h2>
-            <section className="grid">{featured.map(renderCard)}</section>
-            <hr className="divider" />
-          </>
-        )}
-        {sections.map((section) => (
-          <section key={section.key}>
-            <h2 className="section-title">{section.label}</h2>
-            <section className="grid">
-              {rest.filter((item) => item.category === section.key).map(renderCard)}
+        {category === 'featured' ? (
+          <section className="grid">{filtered.map(renderCard)}</section>
+        ) : (
+          sections.map((section) => (
+            <section key={section.key}>
+              <h2 className="section-title">{section.label}</h2>
+              <section className="grid">
+                {filtered.filter((item) => item.category === section.key).map(renderCard)}
+              </section>
             </section>
-          </section>
-        ))}
+          ))
+        )}
 
         <section id="cv" className="cv-section">
           {/* Own static file, not user input */}
