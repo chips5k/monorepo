@@ -63,7 +63,7 @@ Root `package.json` shortcuts (`pnpm build`, `pnpm test`, `pnpm lint`, `pnpm typ
 - **pre-commit** runs `moon run :format-check` and `gitleaks protect --staged`.
 - **commit-msg** enforces conventional commits. Scopes: `portfolio`, `repos`, `ci`, `deps`, `security`, `docs`, `root`.
 - **ci.yml** validates PR titles and runs `moon ci` on pushes and PRs to `main`.
-- **pages.yml** deploys the portfolio site (plus demos) to GitHub Pages on every push to `main`.
+- **pages.yml** deploys the portfolio site (plus demos) to GitHub Pages on every push to `main`, then dispatches the bare-domain rebuild (chips5k.github.io) when `USER_SITE_DISPATCH_TOKEN` is set.
 - **security.yml** (weekly, plus on `main` and PRs) runs gitleaks, trivy (CRITICAL/HIGH), and the moon tasks `root:audit` and `root:govulncheck`.
 - **release-go-hdr.yml** builds the Windows `go-hdr` binary on `go-hdr-v*` tags.
 

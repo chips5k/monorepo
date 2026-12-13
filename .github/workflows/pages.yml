@@ -41,3 +41,25 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # After a successful Pages deploy, refresh the bare-domain showcase
+  # (chips5k.github.io) so both hosts serve the same build. Needs the
+  # USER_SITE_DISPATCH_TOKEN repo secret (fine-grained PAT, Actions
+  # read/write, scoped to chips5k/chips5k.github.io); skips when unset.
+  trigger-user-site:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch chips5k.github.io showcase deploy
+        env:
+          TOKEN: ${{ secrets.USER_SITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "USER_SITE_DISPATCH_TOKEN not set - skipping (manual/daily deploy still covers it)"
+            exit 0
+          fi
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/chips5k/chips5k.github.io/actions/workflows/deploy-showcase.yml/dispatches \
+            -d '{"ref":"main"}'

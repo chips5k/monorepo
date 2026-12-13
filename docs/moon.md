@@ -188,7 +188,8 @@ Moon keeps both in sync (`go.work sync`, workspace dependency installs).
   later steps) → `pnpm install --frozen-lockfile` → `moon ci` (affected
   checks/builds vs `main`). PR titles must be conventional commits.
 - **pages.yml** — runs `moon run portfolio:assemble` (portfolio build +
-  `_site/` assembly), deploys Pages.
+  `_site/` assembly), deploys Pages, then dispatches the chips5k.github.io
+  showcase rebuild (skipped without `USER_SITE_DISPATCH_TOKEN`).
 - **security.yml** — gitleaks, trivy, pnpm audit, govulncheck (reads
   `go.work` for the Go version).
 - `moon ci` runs every task whose `runInCI` allows it; `preset: server`
