@@ -5,18 +5,18 @@ inheritedBy:
     - go
 
 tasks:
+  # git drives the file list so every .gitignore (nested ones included) is
+  # honored; gofmt's '.' walk dies on the gitignored observability-stack/.volumes.
+  # shortcut: a tracked .go file deleted without staging breaks the list; git add -A and rerun.
   format:
-    command: 'gofmt'
-    args:
-      - '-w'
-      - '.'
+    script: 'git ls-files --cached --others --exclude-standard -z -- "*.go" | xargs -0 -r gofmt -w'
     options:
       cache: false
       runInCI: false
 
   # gofmt -l only *lists* unformatted files (exit 0), so fail explicitly.
   format-check:
-    script: 'files=$(gofmt -l .); test -z "$files" || { echo "Unformatted Go files: $files"; exit 1; }'
+    script: 'files=$(git ls-files --cached --others --exclude-standard -z -- "*.go" | xargs -0 -r gofmt -l); test -z "$files" || { echo "Unformatted Go files: $files"; exit 1; }'
     inputs:
       - '**/*.go'
     options:
