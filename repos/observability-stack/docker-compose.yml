@@ -1,28 +1,28 @@
 services:
   # --- Microservices ---
   frontend:
-    image: sre-playground/docker-compose/frontend:latest
+    image: observability-stack/apps/frontend:latest
     ports: [3000:3000]
     build:
-      context: ./frontend
-    networks: ['sre-network']
+      context: ./apps/frontend
+    networks: ['observability-stack-network']
     depends_on:
       - catalog
       - order
 
   catalog:
-    image: sre-playground/docker-compose/catalog:latest
+    image: observability-stack/apps/catalog:latest
     ports: [5000:5000]
     build:
-      context: ./catalog
-    networks: ['sre-network']
+      context: ./apps/catalog
+    networks: ['observability-stack-network']
 
   order:
-    image: sre-playground/docker-compose/order:latest
+    image: observability-stack/apps/order:latest
     ports: [8080:8080]
     build:
-      context: ./order
-    networks: ['sre-network']
+      context: ./apps/order
+    networks: ['observability-stack-network']
 
   # order-db:
   #   image: postgres:15
@@ -30,7 +30,7 @@ services:
   #     POSTGRES_USER: user
   #     POSTGRES_PASSWORD: pass
   #     POSTGRES_DB: orders
-  #   networks: ["sre-network"]
+  #   networks: ["observability-stack-network"]
 
   # --- observability ---
 
@@ -43,7 +43,7 @@ services:
     command:
       - '--config.file=/etc/prometheus/prometheus.yml'
       - '--storage.tsdb.path=/prometheus'
-    networks: ['sre-network']
+    networks: ['observability-stack-network']
 
   blackbox-exporter:
     image: prom/blackbox-exporter:latest
@@ -54,19 +54,19 @@ services:
       - ./configs/prom-blackbox.yml:/etc/blackbox_exporter/config.yml
     command:
       - '--config.file=/etc/blackbox_exporter/config.yml'
-    networks: ['sre-network']
+    networks: ['observability-stack-network']
 
   grafana:
     image: grafana/grafana:latest
     container_name: grafana
     ports: [3001:3000]
     volumes:
-      - ./volumes/grafana-storage:/var/lib/grafana
+      - ./.volumes/grafana-storage:/var/lib/grafana
       - ./configs/grafana/provisioning:/etc/grafana/provisioning
     environment:
       - GF_SECURITY_ADMIN_PASSWORD=admin
-    networks: ['sre-network']
+    networks: ['observability-stack-network']
 
 networks:
-  sre-network:
+  observability-stack-network:
     driver: bridge

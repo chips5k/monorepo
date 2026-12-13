@@ -8,5 +8,5 @@ use (
 	./repos/go-llm
 	./repos/gophercises
 	./repos/gophercises/link
-	./repos/observability-stack/docker-compose/order
+	./repos/observability-stack/apps/order
 )

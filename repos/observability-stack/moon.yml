@@ -5,6 +5,12 @@ stack: infrastructure
 toolchains:
   default: system
 tasks:
-  dev:
-    script: docker compose -f docker-compose/docker-compose.yml up
+  fix-grafana-volume-perms:
+    script: sudo chown -R 472:472 .volumes/grafana-storage/
+    preset: server
+  dc-dev:
+    script: docker compose -f docker-compose.yml up
+    preset: server
+  dc-clean:
+    script: docker compose -f docker-compose.yml down -v --remove-orphans
     preset: server
