@@ -28,6 +28,7 @@ export default function Game(document) {
   self.lastTickTimestamp = self.startTimestamp;
   self.numTicks = 0;
   self.tickTimestep = 16; //milliseconds
+  self.accumulatedSinceLastTick = 0;
   self.keyMap = {};
   self.state = 'active';
 
@@ -94,11 +95,16 @@ Game.prototype.tick = function () {
 
     window.requestAnimationFrame(self.tick.bind(self));
 
-    //calculated time elapsed since last tick
-    self.accumulatedSinceLastTick = self.currentTickTimestamp - self.lastTickTimestamp;
-
-    while (self.accumulatedSinceLastTick >= 16) {
-      self.accumulatedSinceLastTick--;
+    // Accumulate real elapsed time across frames and run fixed-step updates.
+    // The original reset the accumulator to the current frame's delta, so on
+    // displays faster than 60Hz (frame delta < 16ms) input and physics never
+    // ran at all. Clamped so a background-tab gap can't burst catch-up steps.
+    self.accumulatedSinceLastTick = Math.min(
+      self.accumulatedSinceLastTick + (self.currentTickTimestamp - self.lastTickTimestamp),
+      100,
+    );
+    while (self.accumulatedSinceLastTick >= self.tickTimestep) {
+      self.accumulatedSinceLastTick -= self.tickTimestep;
       self.processInput();
       self.processPhysics();
     }
@@ -116,19 +122,19 @@ Game.prototype.processInput = function () {
 
   let translation = new Vector(0, 0);
 
-  if (self.keyMap['s']) {
+  if (self.keyMap['s'] || self.keyMap['ArrowDown']) {
     translation.y += 1;
   }
 
-  if (self.keyMap['w']) {
+  if (self.keyMap['w'] || self.keyMap['ArrowUp']) {
     translation.y -= 1;
   }
 
-  if (self.keyMap['a']) {
+  if (self.keyMap['a'] || self.keyMap['ArrowLeft']) {
     translation.x -= 1;
   }
 
-  if (self.keyMap['d']) {
+  if (self.keyMap['d'] || self.keyMap['ArrowRight']) {
     translation.x += 1;
   }
 

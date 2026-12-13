@@ -5,7 +5,10 @@ JavaScript TMX tilemap parser and renderer. Loads Tiled `.tmx` JSON export, rend
 ## Usage
 
 ```bash
-npm install
-npm start
-# open index.html in browser
+moon run tmx-map-loader:dev   # Vite dev server
+moon run tmx-map-loader:build # production build to dist/
 ```
+
+## Controls
+
+Move the player with WASD or the arrow keys.
