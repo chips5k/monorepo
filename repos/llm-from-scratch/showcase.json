@@ -5,6 +5,6 @@
   "category": "ai",
   "stack": ["Python", "uv", "Transformers"],
   "demoUrl": null,
-  "featured": true,
+  "featured": false,
   "repoPath": "repos/llm-from-scratch"
 }

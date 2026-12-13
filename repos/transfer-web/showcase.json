@@ -5,6 +5,6 @@
   "category": "game-dev",
   "stack": ["HTML5 Canvas", "JavaScript", "Physics"],
   "demoUrl": "/demos/transfer-game/",
-  "featured": true,
+  "featured": false,
   "repoPath": "repos/transfer-web"
 }

@@ -1,6 +1,6 @@
 # Portfolio
 
-My portfolio site, live at [chips5k.github.io](https://chips5k.github.io). React + Vite, deployed to GitHub Pages by the root workflow `pages.yml`.
+My portfolio site, live at [chips5k.github.io/monorepo](https://chips5k.github.io/monorepo/). React + Vite, deployed to GitHub Pages by the root workflow `pages.yml`.
 
 ## Running it
 

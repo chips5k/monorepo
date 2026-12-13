@@ -3,7 +3,7 @@ import { defineConfig, transformWithEsbuild } from 'vite';
 // CRA used to inject PUBLIC_URL at build time; vite does not define `process`
 // in the browser. Production matches the portfolio demo path; dev runs at the
 // site root (same as CRA's unset PUBLIC_URL).
-const publicUrl = (mode) => (mode === 'production' ? '/demos/imagene-web/' : '');
+const publicUrl = (mode) => (mode === 'production' ? '/monorepo/demos/imagene-web/' : '');
 
 export default defineConfig(({ mode }) => ({
   base: './',

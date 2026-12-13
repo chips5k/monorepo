@@ -6,6 +6,6 @@
   "stack": ["Go", "Fyne", "Windows API"],
   "demoUrl": null,
   "releaseUrl": "https://github.com/chips5k/chips5k.github.io/releases",
-  "featured": true,
+  "featured": false,
   "repoPath": "repos/go-hdr"
 }
