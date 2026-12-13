@@ -4,7 +4,6 @@
   "summary": "React drag-and-drop CSV booking importer and schedule conflict diary.",
   "category": "assessment",
   "stack": ["React", "Vite", "Styled Components"],
-  "demoUrl": "/demos/booking-uploader/",
   "featured": false,
   "repoPath": "repos/booking-csv-uploader"
 }

@@ -25,7 +25,6 @@ tasks:
       - build
       - imposterlab:build
       - imagene-web:build
-      - booking-csv-uploader:build
       - canvas-engine-2d:build
       - tmx-map-loader:build
       - transfer-web:build

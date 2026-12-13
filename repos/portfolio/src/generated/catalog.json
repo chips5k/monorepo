@@ -39,7 +39,6 @@
       "Vite",
       "Styled Components"
     ],
-    "demoUrl": "/demos/booking-uploader/",
     "featured": false,
     "repoPath": "repos/booking-csv-uploader"
   },
