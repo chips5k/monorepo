@@ -1,9 +1,11 @@
 import { getMockJSON } from './mockData';
 
 const getJSON = async (url) => {
-  const mocked = getMockJSON(url);
-  if (mocked) {
-    return mocked;
+  if (import.meta.env.VITE_USE_MOCKS === 'true') {
+    const mocked = getMockJSON(url);
+    if (mocked) {
+      return mocked;
+    }
   }
 
   if (window.electronAPI && typeof window.electronAPI.getJSON === 'function') {

@@ -27,7 +27,9 @@ const filterItems = (images, sizePredicate) => {
 
 const getItems = async (type, filter) => {
   try {
-    const data = await getJSON(`http://tv.animelab.com/api/${type}/${filter}?page=1&limit=8`);
+    const data = await getJSON(
+      `${import.meta.env.VITE_API_BASE_URL}/api/${type}/${filter}?page=1&limit=8`,
+    );
     return data.list;
   } catch (e) {
     return [];

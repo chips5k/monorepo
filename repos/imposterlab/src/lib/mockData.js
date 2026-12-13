@@ -204,7 +204,7 @@ const MOCK_ROUTES = {
 export const getMockJSON = (url) => {
   try {
     const parsed = new URL(url);
-    if (parsed.hostname === 'tv.animelab.com' && MOCK_ROUTES[parsed.pathname]) {
+    if (MOCK_ROUTES[parsed.pathname]) {
       return MOCK_ROUTES[parsed.pathname];
     }
   } catch {
