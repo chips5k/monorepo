@@ -38,13 +38,17 @@ const collapseExperience = (html: string): string => {
   const collapsed = html
     .slice(start, sectionEnd)
     .replace(/<h3>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h[23]|\s*$)/g, (_, title: string, body: string) => {
-      // Company | role, dates: keep the tail visually secondary.
+      // Company | role Mon YYYY – Mon YYYY: three visual tiers.
       const pipe = title.indexOf(' | ');
-      const summary =
-        pipe === -1
-          ? title
-          : `${title.slice(0, pipe)}<span class="role">${title.slice(pipe)}</span>`;
-      return `<details><summary><h3>${summary}</h3></summary>${body}</details>`;
+      let heading = title;
+      if (pipe !== -1) {
+        const tail = title.slice(pipe);
+        const dateMatch = tail.match(/ [A-Z][a-z]{2,8} \d{4} – (?:[A-Z][a-z]{2,8} \d{4}|Present)$/);
+        const role = dateMatch ? tail.slice(0, dateMatch.index) : tail;
+        const dates = dateMatch ? `<span class="dates">${dateMatch[0]}</span>` : '';
+        heading = `${title.slice(0, pipe)}<span class="role">${role}</span>${dates}`;
+      }
+      return `<details><summary><h3>${heading}</h3></summary>${body}</details>`;
     });
   return html.slice(0, start) + collapsed + html.slice(sectionEnd);
 };

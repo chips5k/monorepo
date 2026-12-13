@@ -252,7 +252,13 @@ h1 {
 
 .cv-content summary h3 .role {
   font-weight: 400;
+  color: var(--text);
+}
+
+.cv-content summary h3 .dates {
+  font-weight: 400;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .cv-content p {
