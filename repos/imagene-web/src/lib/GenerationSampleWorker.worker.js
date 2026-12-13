@@ -1,11 +1,6 @@
 import { solveExpression, tokenEvaluators } from './expressions';
 
-//Small hack to support unit tests na dissues with mocking a web worker
-if (!global) {
-  globals = this;
-}
-
-global.onmessage = function (e) {
+self.onmessage = function (e) {
   let dataArray = new Uint8ClampedArray(e.data.sample.width * e.data.sample.height * 4);
 
   let rgbRange = {
