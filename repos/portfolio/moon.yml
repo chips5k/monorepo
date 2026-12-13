@@ -22,4 +22,3 @@ tasks:
       - build
     options:
       cache: false
-      runInCI: false
