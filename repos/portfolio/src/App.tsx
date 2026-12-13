@@ -138,17 +138,17 @@ export default function App() {
       <header className="hero">
         <div className="hero-inner">
           <span className="eyebrow">Callem Pittard · @chips5k</span>
-          <h1>Engineering Portfolio &amp; Live Showcase</h1>
+          <h1>Engineering Leader · Full-stack Engineer · SRE</h1>
           <p className="lead">
-            Monorepo of portfolio projects, web demos, Go tools, AI experiments, game engines, and
-            systems labs.
+            Fifteen-plus years across frontend, full-stack, platform and reliability engineering,
+            and the live projects and demos I build along the way.
           </p>
           <div className="hero-actions">
             <a className="btn primary" href="#projects">
               Explore Projects ({items.length})
             </a>
             <a className="btn secondary" href="#cv">
-              View CV / Skills
+              Experience &amp; Skills
             </a>
             <a
               className="btn ghost"
