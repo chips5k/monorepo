@@ -1,0 +1,44 @@
+# Portfolio
+
+My portfolio site, live at [chips5k.github.io](https://chips5k.github.io). React + Vite, deployed to GitHub Pages by the root workflow `pages.yml`.
+
+## Running it
+
+```bash
+moon run portfolio:dev    # regenerate the catalog, start the Vite dev server
+moon run portfolio:build # regenerate the catalog, build dist/
+```
+
+Both regenerate `src/generated/catalog.json` first. To regenerate it on its own:
+
+```bash
+node scripts/generate-catalog.mjs
+```
+
+## The catalog
+
+The site lists projects from `src/generated/catalog.json` (generated, committed). `scripts/generate-catalog.mjs` builds it by scanning the whole monorepo for `showcase.json` files, with `featured` entries sorted first.
+
+## Listing a project
+
+Drop a `showcase.json` in the project folder:
+
+```json
+{
+  "id": "my-project",
+  "title": "My Project",
+  "summary": "Short one-line description.",
+  "category": "web-apps",
+  "stack": ["TypeScript", "React"],
+  "demoUrl": "/demos/my-project/",
+  "featured": false,
+  "repoPath": "repos/my-project"
+}
+```
+
+- `repoPath` is the project folder path from the repo root.
+- `demoUrl` is optional. When set, `scripts/assemble-pages.mjs` looks for a `dist/`, `build/`, `react-client/build/`, or `index.html` in that folder and copies it to `_site/demos/<slug>/` at deploy time, so the demo is live on the Pages site.
+
+## Deployment
+
+On every push to `main`, `pages.yml` runs `moon run portfolio:assemble` (build plus demo assembly) and publishes `_site/` to GitHub Pages.
