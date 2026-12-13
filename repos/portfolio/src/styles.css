@@ -221,13 +221,6 @@ h1 {
   border-top: 1px solid var(--border);
 }
 
-.cv-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.25rem;
-}
-
 .cv-content {
   line-height: 1.55;
 }

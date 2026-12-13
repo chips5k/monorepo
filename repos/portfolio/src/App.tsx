@@ -176,12 +176,7 @@ export default function App() {
         <section className="grid">{rest.map(renderCard)}</section>
 
         <section id="cv" className="cv-section">
-          <div className="cv-header">
-            <h2>Curriculum Vitae</h2>
-            <button type="button" className="btn secondary sm" onClick={() => window.print()}>
-              Print / Save PDF
-            </button>
-          </div>
+          <h2 className="section-title">Curriculum Vitae</h2>
           {/* Own static file, not user input */}
           <div className="cv-content" dangerouslySetInnerHTML={{ __html: cvHtml }} />
         </section>

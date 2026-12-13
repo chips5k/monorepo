@@ -1,10 +1,3 @@
-**Callem Pittard**
-
-**Engineering Leader \| Full-stack Engineer \| Site Reliability Engineering**
-
-Melbourne, VIC \| callem.pittard@gmail.com  
-[GitHub](https://github.com/chips5k) \| [LinkedIn](https://linkedin.com/in/callem-pittard)
-
 **Profile**
 
 Hands-on engineering leader with 15+ years across frontend, full-stack, platform engineering and Site Reliability Engineering (SRE). I lead teams while staying involved in architecture, technical decisions and code, across financial services, retail, medical software and enterprise platforms.
