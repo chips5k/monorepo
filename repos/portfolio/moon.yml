@@ -27,8 +27,6 @@ tasks:
       - imagene-web:build
       - booking-csv-uploader:build
       - canvas-engine-2d:build
-      - math-solver:build
-      - tax-calculator:build
       - tmx-map-loader:build
       - transfer-web:build
     options:

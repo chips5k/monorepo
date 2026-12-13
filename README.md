@@ -1,6 +1,6 @@
 # chips5k.github.io
 
-Polyglot monorepo for portfolio projects, web demos, Go tools, systems labs, and exercises. Orchestrated with Moon, pnpm, and Go workspaces.
+Monorepo for portfolio projects, web demos, Go tools, systems labs, and exercises. Orchestrated with Moon, pnpm, and Go workspaces.
 
 ## Repository Layout
 

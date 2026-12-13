@@ -125,7 +125,6 @@
       "RPN",
       "Vite"
     ],
-    "demoUrl": "/demos/math-solver/",
     "featured": false,
     "repoPath": "repos/math-solver"
   },
@@ -179,7 +178,6 @@
       "Material UI",
       "Vite"
     ],
-    "demoUrl": "/demos/tax-calculator/",
     "featured": false,
     "repoPath": "repos/tax-calculator"
   },

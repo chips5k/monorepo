@@ -149,6 +149,16 @@ h1 {
   gap: 1.25rem;
 }
 
+.section-title {
+  margin: 2rem 0 1rem;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
