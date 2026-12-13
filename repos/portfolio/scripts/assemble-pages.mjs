@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const rootDir = path.resolve(import.meta.dirname, '..');
+const rootDir = path.resolve(import.meta.dirname, '../../..');
 const siteDir = path.join(rootDir, '_site');
 const portfolioDist = path.join(rootDir, 'repos/portfolio/dist');
 const catalogFile = path.join(rootDir, 'repos/portfolio/src/generated/catalog.json');

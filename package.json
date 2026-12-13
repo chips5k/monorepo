@@ -2,13 +2,12 @@
   "name": "chips5k-monorepo",
   "private": true,
   "scripts": {
-    "dev": "moon run portfolio:dev",
     "build": "moon run :build",
     "test": "moon run :test",
-    "lint": "eslint .",
+    "lint": "moon run root:lint",
     "typecheck": "moon run :typecheck",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format": "moon run root:format",
+    "format:check": "moon run root:format-check"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.8.0",

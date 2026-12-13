@@ -12,3 +12,14 @@ tasks:
       - dist
   typecheck:
     command: pnpm run typecheck
+  # Deploy artifact step for pages.yml: builds first, then merges portfolio
+  # dist + demo dists into the workspace-root _site/ GitHub Pages artifact.
+  assemble:
+    command: node
+    args:
+      - scripts/assemble-pages.mjs
+    deps:
+      - build
+    options:
+      cache: false
+      runInCI: false

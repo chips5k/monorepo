@@ -9,9 +9,8 @@ Moon docs: <https://moonrepo.dev/docs> (this repo targets **moon v2**).
 ## TL;DR — how to work here
 
 ```bash
-moon setup                     # one-time: install node/pnpm/go toolchains (into ~/.proto)
+moon setup                     # optional: pre-install node/pnpm/go toolchains (into ~/.proto)
 brew install gitleaks          # one-time: secret scanner for the pre-commit hook
-pnpm install                   # JS dependencies (root workspace, single lockfile)
 moon run <project>:dev         # start any project's dev server / app
 moon run :format               # format the whole repo (prettier + gofmt)
 moon ci                        # everything CI checks, locally
@@ -19,21 +18,24 @@ moon ci                        # everything CI checks, locally
 
 Requirements on a fresh machine: `git`, `moon` (brew/installer), and an
 official `gitleaks` (brew or a release download) for the pre-commit secret
-scan. **Node, pnpm and Go are installed by moon** — you never install them
-yourself, and nothing requires the `proto` CLI.
+scan. **Node, pnpm, Go, Python and uv are installed by moon** — you never
+install them yourself, and nothing requires the `proto` CLI. Dependencies are
+the same: the first `moon run` in a fresh checkout runs `pnpm install` (JS,
+root workspace, single lockfile) and `uv sync` (Python, project `.venv`)
+automatically, so there is no manual install step.
 
 ---
 
 ## Workspace structure
 
-| File                    | Purpose                                                                     |
-| ----------------------- | --------------------------------------------------------------------------- |
-| `.moon/workspace.yml`   | Registers projects and configures git hooks.                                |
-| `.moon/toolchains.yml`  | Pins + auto-installs tool versions (node `~26`, pnpm `~12.26`, go `~1.27`). |
-| `.moon/tasks/gofmt.yml` | Tasks inherited by every `language: go` project.                            |
-| `moon.yml` (repo root)  | The **root project** — repo-wide tasks live here.                           |
-| `repos/<name>/moon.yml` | Per-project registration: language, layer, stack, tasks.                    |
-| `.prototools`           | Pins `moon` — the version CI installs via moonrepo/setup-toolchain.         |
+| File                    | Purpose                                                                                                 |
+| ----------------------- | ------------------------------------------------------------------------------------------------------- |
+| `.moon/workspace.yml`   | Registers projects and configures git hooks.                                                            |
+| `.moon/toolchains.yml`  | Pins + auto-installs tool versions (node `~26`, pnpm `~12.26`, go `~1.27`, python `~3.12`, uv `~0.12`). |
+| `.moon/tasks/gofmt.yml` | Tasks inherited by every `language: go` project.                                                        |
+| `moon.yml` (repo root)  | The **root project** — repo-wide tasks live here.                                                       |
+| `repos/<name>/moon.yml` | Per-project registration: language, layer, stack, tasks.                                                |
+| `.prototools`           | Pins `moon` — the version CI installs via moonrepo/setup-toolchain.                                     |
 
 ### Project discovery
 
@@ -49,7 +51,7 @@ projects:
   with (at minimum) a `language:`. Without one it's still discovered, but it
   gets no tasks and no inherited tooling — always add the file.
 - The **root project** (`sources.root`) exists so repo-wide concerns (root
-  configs, README, scripts/) have a home with tasks. It disables inherited
+  configs, README) have a home with tasks. It disables inherited
   tasks (`workspace.inheritedTasks.include: []`) so nothing greedy applies.
 
 ### `language:` matters
@@ -177,7 +179,8 @@ Moon keeps both in sync (`go.work sync`, workspace dependency installs).
   → `moon setup` (installs node/pnpm/go, so plain `pnpm`/`node`/`go` work in
   later steps) → `pnpm install --frozen-lockfile` → `moon ci` (affected
   checks/builds vs `main`). PR titles must be conventional commits.
-- **pages.yml** — builds the portfolio, assembles `_site/`, deploys Pages.
+- **pages.yml** — runs `moon run portfolio:assemble` (portfolio build +
+  `_site/` assembly), deploys Pages.
 - **security.yml** — gitleaks, trivy, pnpm audit, govulncheck (reads
   `go.work` for the Go version).
 - `moon ci` runs every task whose `runInCI` allows it; `preset: server`

@@ -11,13 +11,10 @@ Polyglot monorepo for portfolio projects, web demos, Go tools, systems labs, and
 ├── .moon/                  # Moon workspace config, toolchain pins, inherited tasks, git hooks
 ├── .github/workflows/      # CI, GitHub Pages deploy, security, and release workflows
 ├── repos/                  # All projects and exercises (flat under repos/*)
-│   ├── portfolio/          # React + Vite portfolio site (formerly showcase)
+│   ├── portfolio/          # React + Vite portfolio site, catalog/pages scripts (formerly showcase)
 │   ├── canvas-engine-2d/   # Individual projects & demos
 │   ├── ...
 │   └── transfer-web/
-├── scripts/
-│   ├── generate-catalog.mjs  # Scans for showcase.json -> repos/portfolio/src/generated/catalog.json
-│   └── assemble-pages.mjs    # Combines portfolio dist + project demos into _site/
 ├── docs/moon.md            # How this monorepo works with moon (read me!)
 ├── go.work                 # Multi-module Go workspace
 ├── moon.yml                # Root-level moon project (repo-wide prettier tasks)
@@ -30,7 +27,7 @@ Polyglot monorepo for portfolio projects, web demos, Go tools, systems labs, and
 
 ## Quick Start
 
-1. **Install toolchains** (node, pnpm, go — downloaded by moon, no manual installs):
+1. **Install toolchains** (optional — moon downloads node, pnpm, go, python, uv automatically; this just pre-installs them):
    ```bash
    moon setup
    ```
@@ -39,14 +36,8 @@ Polyglot monorepo for portfolio projects, web demos, Go tools, systems labs, and
    brew install gitleaks
    # (or download from https://github.com/gitleaks/gitleaks/releases)
    ```
-3. **Install JS dependencies**:
+3. **Run the portfolio site locally** (regenerates `catalog.json` + starts Vite; moon auto-installs JS dependencies on the first run):
    ```bash
-   pnpm install
-   ```
-4. **Run the portfolio site locally** (regenerates `catalog.json` + starts Vite):
-   ```bash
-   pnpm dev
-   # or directly via moon:
    moon run portfolio:dev
    ```
 
@@ -69,11 +60,12 @@ Moon discovers every folder under `repos/*` that has a `moon.yml` (see `.moon/wo
 | `moon run :test`            | Run `test` across all projects that define `test`                                      |
 | `moon run :typecheck`       | Run `typecheck` across all projects that define `typecheck`                            |
 | `moon run :format-check`    | Prettier (root) + gofmt (Go projects) — what the pre-commit hook runs                  |
+| `moon run root:lint`        | ESLint across the whole repo (single root config)                                      |
 | `moon ci`                   | Run affected checks/builds based on git diff against `main`                            |
 | `moon project <name>`       | Inspect a project's configured tasks, dependencies, and paths                          |
 | `moon query projects`       | List all projects Moon sees in the workspace                                           |
 
-Root `package.json` also exposes shortcuts (`pnpm dev`, `pnpm build`, `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm format`, `pnpm format:check`).
+Root `package.json` also exposes shortcuts (`pnpm build`, `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm format`, `pnpm format:check`) — thin wrappers over the moon tasks, so the moon commands above are the source of truth.
 
 ### Adding a New Project
 
@@ -95,10 +87,10 @@ The portfolio app lives at `repos/portfolio/` and reads its project list from `r
 
 ### How `catalog.json` is generated
 
-`scripts/generate-catalog.mjs` recursively walks the repo for any file named `showcase.json`, sorts featured items first, and writes `repos/portfolio/src/generated/catalog.json`. It runs automatically on `moon run portfolio:dev` and `moon run portfolio:build`, or manually via:
+`repos/portfolio/scripts/generate-catalog.mjs` recursively walks the repo for any file named `showcase.json`, sorts featured items first, and writes `repos/portfolio/src/generated/catalog.json`. It runs automatically on `moon run portfolio:dev` and `moon run portfolio:build`, or manually via:
 
 ```bash
-node scripts/generate-catalog.mjs
+node repos/portfolio/scripts/generate-catalog.mjs
 ```
 
 ### Adding a Project to the Portfolio
@@ -119,7 +111,7 @@ Add a `showcase.json` in `repos/<project-name>/showcase.json`:
 ```
 
 - `repoPath` must match the folder path relative to the repo root (e.g. `repos/my-project`).
-- `demoUrl` is optional; if set, `scripts/assemble-pages.mjs` looks for `dist/`, `build/`, `react-client/build/`, or `index.html` inside `repoPath` and copies it into `_site/demos/<slug>/` during GitHub Pages builds.
+- `demoUrl` is optional; if set, `repos/portfolio/scripts/assemble-pages.mjs` looks for `dist/`, `build/`, `react-client/build/`, or `index.html` inside `repoPath` and copies it into `_site/demos/<slug>/` during GitHub Pages builds.
 
 ---
 
@@ -137,6 +129,6 @@ Hooks are configured in `.moon/workspace.yml` (`vcs.hooks`) and synced into `.mo
 ### GitHub Actions (`.github/workflows/`)
 
 - **`ci.yml`:** Validates PR titles (semantic commits) and runs `moon ci` for affected checks and builds on pushes/PRs to `main`.
-- **`pages.yml`:** On push to `main`, runs `moon run portfolio:build`, assembles `_site/` via `node scripts/assemble-pages.mjs` (portfolio + live demos), and deploys to GitHub Pages.
-- **`security.yml`:** Weekly and on `main`/PRs—runs `gitleaks`, `trivy` (CRITICAL/HIGH), `pnpm audit`, and `govulncheck ./...`.
-- **`release-go-hdr.yml`:** Triggered on `go-hdr-v*` tags (or manual dispatch) to build the Windows `go-hdr` binary and create a GitHub Release.
+- **`pages.yml`:** On push to `main`, runs `moon run portfolio:assemble` (builds the portfolio and assembles `_site/` with live demos) and deploys to GitHub Pages.
+- **`security.yml`:** Weekly and on `main`/PRs—runs `gitleaks`, `trivy` (CRITICAL/HIGH), and the moon tasks `root:audit` (pnpm audit) and `root:govulncheck` (per-module Go scan).
+- **`release-go-hdr.yml`:** Triggered on `go-hdr-v*` tags (or manual dispatch) to build the Windows `go-hdr` binary via `moon run go-hdr:build-windows` and create a GitHub Release.

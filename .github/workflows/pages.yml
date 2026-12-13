@@ -24,13 +24,8 @@ jobs:
           auto-install: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Install toolchains (node, pnpm, go)
-        run: moon setup
-      - run: pnpm install --frozen-lockfile
-      - name: Build portfolio and all web demos
-        run: moon run portfolio:build
-      - name: Assemble _site artifact
-        run: node scripts/assemble-pages.mjs
+      - name: Build portfolio + demos and assemble _site
+        run: moon run portfolio:assemble
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

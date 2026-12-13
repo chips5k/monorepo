@@ -17,3 +17,11 @@ go:
   version: ~1.27
   tidyOnChange: true
   workspaces: true
+
+# Python is experimental in moon: unstable_* toolchains (unstable_uv
+# requires unstable_python). Moon installs both + syncs deps via uv.
+unstable_python:
+  version: ~3.12
+  packageManager: uv
+unstable_uv:
+  version: ~0.12

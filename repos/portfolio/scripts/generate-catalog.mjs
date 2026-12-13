@@ -1,12 +1,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const rootDir = path.resolve(import.meta.dirname, '..');
+const rootDir = path.resolve(import.meta.dirname, '../../..');
 const outFile = path.join(rootDir, 'repos/portfolio/src/generated/catalog.json');
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', 'build', '_site', '.moon']);
 
 function findShowcaseFiles(dir, results = []) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+  // Unreadable dirs (container-owned .volumes etc.) have nothing to scan.
+  let entries;
+  try {
+    entries = fs.readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return results;
+  }
+  for (const entry of entries) {
     if (SKIP_DIRS.has(entry.name)) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {

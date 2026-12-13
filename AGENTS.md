@@ -18,7 +18,7 @@ Instructions for coding agents working in this monorepo.
 
 ## Package Manager & Tool Versions
 
-- `moon` is pinned in `.prototools` (what CI installs); `node`, `pnpm`, `go` are pinned in `.moon/toolchains.yml` and **installed automatically by moon** — never install them manually. No proto usage required.
+- `moon` is pinned in `.prototools` (what CI installs); `node`, `pnpm`, `go`, `python` + `uv` (experimental `unstable_*` toolchains) are pinned in `.moon/toolchains.yml` and **installed automatically by moon** — never install them manually. No proto usage required.
 - One-time bootstrap: `moon setup` (toolchains) and `brew install gitleaks` (secret scanner; any official gitleaks on PATH works — CI scans regardless).
 - Always use `pnpm` (never `npm` or `yarn`).
 - Do **not** add per-project `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `packageManager`, or `devEngines` fields.
@@ -37,8 +37,8 @@ Instructions for coding agents working in this monorepo.
 - The **root project** (repo-root `moon.yml`, id `root`) owns repo-wide prettier (`moon run root:format`). Do not add per-project prettier tasks; gofmt is inherited from `.moon/tasks/gofmt.yml`.
 - Git hooks are **moon-managed** (`vcs.hooks` in `.moon/workspace.yml`, synced to `.moon/hooks/`). Never add lefthook/husky or edit `.moon/hooks/*` by hand — regenerate with `moon sync hooks`.
 - Register Go modules in root `go.work`.
-- To list a project in the portfolio, add `repos/<project-name>/showcase.json` with an accurate `repoPath` (`"repos/<project-name>"`) and re-run `node scripts/generate-catalog.mjs` (or `moon run portfolio:build`).
-- If `showcase.json` sets `demoUrl`, ensure the project builds to `dist/`, `build/`, `react-client/build/`, or `index.html` for `scripts/assemble-pages.mjs`.
+- To list a project in the portfolio, add `repos/<project-name>/showcase.json` with an accurate `repoPath` (`"repos/<project-name>"`) and re-run `node repos/portfolio/scripts/generate-catalog.mjs` (or `moon run portfolio:build`).
+- If `showcase.json` sets `demoUrl`, ensure the project builds to `dist/`, `build/`, `react-client/build/`, or `index.html` for `repos/portfolio/scripts/assemble-pages.mjs`.
 - Read `docs/moon.md` for the full architecture and task/hook conventions (dev = `preset: server`, CI-excluded tasks use `runInCI: false`, etc.).
 
 ## Verification
@@ -46,7 +46,7 @@ Instructions for coding agents working in this monorepo.
 Before finishing changes, run the relevant checks from `chips5k.github.io/`:
 
 - `moon run :format-check` (or `moon run root:format` to fix)
-- `pnpm run lint`
+- `moon run root:lint`
 - `moon ci` (or `moon run <project>:build` / `typecheck` / `test` for touched projects)
 - `pnpm audit --audit-level=high` if dependencies changed
 - Conventional commits (`commitlint.config.mjs` scopes: `portfolio`, `repos`, `ci`, `deps`, `security`, `docs`, `root`)

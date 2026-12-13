@@ -14,12 +14,13 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: moonrepo/setup-toolchain@v0
         with:
-          go-version-file: 'go.work'
-      - name: Build go-hdr binary
-        working-directory: repos/go-hdr
-        run: go build -ldflags="-s -w -H=windowsgui" -o go-hdr-windows-amd64.exe ./cmd/go-hdr
+          auto-install: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build go-hdr Windows binary
+        run: moon run go-hdr:build-windows
       - uses: softprops/action-gh-release@v2
         with:
-          files: native/go-hdr/go-hdr-windows-amd64.exe
+          files: repos/go-hdr/go-hdr-windows-amd64.exe

@@ -16,3 +16,18 @@ tasks:
     command: go test ./...
     options:
       runInCI: false
+  # Invoked by release-go-hdr.yml to build the released Windows binary.
+  build-windows:
+    command: go
+    args:
+      - build
+      - '-ldflags=-s -w -H=windowsgui'
+      - '-o'
+      - 'go-hdr-windows-amd64.exe'
+      - './cmd/go-hdr'
+    env:
+      GOOS: windows
+      GOARCH: amd64
+    options:
+      cache: false
+      runInCI: false

@@ -43,17 +43,15 @@ jobs:
           auto-install: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Install toolchains (node, pnpm)
-        run: moon setup
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm audit --audit-level=high
+      - run: moon run root:audit
 
   govulncheck:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: moonrepo/setup-toolchain@v0
         with:
-          go-version-file: 'go.work'
-      - run: go install golang.org/x/vuln/cmd/govulncheck@latest
-      - run: govulncheck ./...
+          auto-install: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: moon run root:govulncheck

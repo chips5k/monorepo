@@ -26,9 +26,5 @@ jobs:
           auto-install: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Install toolchains (node, pnpm, go)
-        run: moon setup
-      - name: Install JS dependencies
-        run: pnpm install --frozen-lockfile
       - name: Run affected checks & builds
         run: moon ci

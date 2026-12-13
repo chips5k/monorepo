@@ -31,3 +31,31 @@ tasks:
       - '!**/node_modules/**'
     options:
       cache: false
+  lint:
+    command: 'pnpm'
+    args:
+      - exec
+      - eslint
+      - '.'
+    inputs:
+      - '**/*'
+      - '!**/node_modules/**'
+    options:
+      cache: false
+  # Invoked by security.yml (scheduled/PR), not by moon ci.
+  audit:
+    command: 'pnpm'
+    args:
+      - audit
+      - '--audit-level=high'
+    options:
+      cache: false
+      runInCI: false
+  # govulncheck cannot scan a go.work root (no go.mod), so loop every module.
+  # shortcut: go-hdr only module-scans — its GLFW cgo needs system headers CI
+  # lacks (same reason its build/test are CI-excluded); scan it locally for symbols.
+  govulncheck:
+    script: 'status=0; for mod in $(git ls-files --cached --others --exclude-standard -- ":(glob)**/go.mod"); do dir=$(dirname "$mod"); if [ "$dir" = "repos/go-hdr" ]; then (cd "$dir/cmd/go-hdr" && go run golang.org/x/vuln/cmd/govulncheck@latest -scan module) || status=1; else (cd "$dir" && go run golang.org/x/vuln/cmd/govulncheck@latest ./...) || status=1; fi; done; exit $status'
+    options:
+      cache: false
+      runInCI: false
