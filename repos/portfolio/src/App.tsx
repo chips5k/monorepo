@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
+import { marked } from 'marked';
 import catalog from './generated/catalog.json';
+import cvMarkdown from './cv-callem-pittard.md?raw';
 
 interface ProjectItem {
   id: string;
@@ -24,6 +26,12 @@ const CATEGORIES = [
 ];
 
 const GITHUB_BASE = 'https://github.com/chips5k/chips5k.github.io/tree/main';
+
+// Own static file, not user input. Links get the same new-tab treatment
+// as the rest of the site.
+const cvHtml = marked
+  .parse(cvMarkdown, { async: false })
+  .replace(/<a /g, '<a target="_blank" rel="noreferrer" ');
 
 const GitHubIcon = () => (
   <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
@@ -174,39 +182,8 @@ export default function App() {
               Print / Save PDF
             </button>
           </div>
-          <div className="cv-grid">
-            <div className="cv-block">
-              <h3>Core Stack</h3>
-              <p>
-                <strong>Languages:</strong> TypeScript, JavaScript, Go, Python, C++, GDScript
-              </p>
-              <p>
-                <strong>Frontend &amp; Graphics:</strong> React, Vite, HTML5 Canvas, Web Workers,
-                OpenGL, Godot 4
-              </p>
-              <p>
-                <strong>Infra &amp; Tooling:</strong> AWS (EC2, SSM, Lambda, SAM), Docker, Linux,
-                moon, pnpm, GitHub Actions
-              </p>
-            </div>
-            <div className="cv-block">
-              <h3>Highlights</h3>
-              <ul>
-                <li>
-                  Consolidated portfolio into a moon-orchestrated monorepo with automated security
-                  scanning (gitleaks, Trivy, govulncheck).
-                </li>
-                <li>
-                  Built interactive in-browser genetic programming (Imagene), orbital physics, and
-                  AST/RPN evaluators.
-                </li>
-                <li>
-                  Engineered Windows desktop utilities in Go + Fyne (go-hdr) and AWS ChatOps
-                  automation.
-                </li>
-              </ul>
-            </div>
-          </div>
+          {/* Own static file, not user input */}
+          <div className="cv-content" dangerouslySetInnerHTML={{ __html: cvHtml }} />
         </section>
       </main>
     </div>

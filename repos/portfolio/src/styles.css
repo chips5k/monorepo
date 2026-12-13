@@ -228,21 +228,29 @@ h1 {
   margin-bottom: 1.25rem;
 }
 
-.cv-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
+.cv-content {
+  line-height: 1.55;
 }
 
-.cv-block {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.25rem;
+.cv-content p {
+  margin: 0.85rem 0;
 }
 
-.cv-block h3 {
-  margin-top: 0;
+.cv-content ul {
+  margin: 0.5rem 0;
+  padding-left: 1.25rem;
+}
+
+.cv-content li {
+  margin: 0.35rem 0;
+}
+
+.cv-content em {
+  color: var(--muted);
+}
+
+.cv-content a {
+  color: var(--accent-strong);
 }
 
 @media print {
