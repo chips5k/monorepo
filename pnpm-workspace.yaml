@@ -6,6 +6,8 @@ packages:
 overrides:
   node-fetch: ^2.7.0
   tar: '>=8.0.2'
+  glob: ^14.0.6
+  '@electron/asar': ^4.3.4
 
 allowBuilds:
   esbuild: true

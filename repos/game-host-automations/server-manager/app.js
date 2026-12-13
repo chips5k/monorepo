@@ -1,16 +1,23 @@
-const AWS = require('aws-sdk');
 const { default: axios } = require('axios');
 const strip = require('strip-color');
+const {
+  EC2Client,
+  DescribeInstancesCommand,
+  StartInstancesCommand,
+  StopInstancesCommand,
+  waitUntilInstanceRunning,
+  waitUntilInstanceStatusOk,
+  waitUntilInstanceStopped,
+} = require('@aws-sdk/client-ec2');
+const {
+  SSMClient,
+  SendCommandCommand,
+  GetCommandInvocationCommand,
+  waitUntilCommandExecuted,
+} = require('@aws-sdk/client-ssm');
 
-const ssmService = new AWS.SSM({
-  region: 'ap-southeast-2',
-  apiVersion: '2016-11-15',
-});
-
-const ec2Service = new AWS.EC2({
-  region: 'ap-southeast-2',
-  apiVersion: '2016-11-15',
-});
+const ssmService = new SSMClient({ region: 'ap-southeast-2' });
+const ec2Service = new EC2Client({ region: 'ap-southeast-2' });
 
 const GAME_SERVERS = ['vhserver', 'dstserver', 'btserver'];
 const SERVER_NAME_TAG = process.env.SERVER_NAME_TAG || 'game-server-dedicated';
@@ -21,16 +28,16 @@ const highlightText = (text) => `\`${text}\``;
 
 const getInstance = async (ec2) => {
   // find our ec2 instance
-  const result = await ec2
-    .describeInstances({
+  const result = await ec2.send(
+    new DescribeInstancesCommand({
       Filters: [
         {
           Name: 'tag:Name',
           Values: [SERVER_NAME_TAG],
         },
       ],
-    })
-    .promise();
+    }),
+  );
 
   const instance = result.Reservations?.[0]?.Instances?.[0];
   if (!instance) {
@@ -44,23 +51,15 @@ const getInstance = async (ec2) => {
 };
 
 const startInstance = async (instanceId, ec2, messagePoster) => {
-  await ec2.startInstances({ InstanceIds: [instanceId] }).promise();
-  await ec2
-    .waitFor('instanceRunning', {
-      InstanceIds: [instanceId],
-    })
-    .promise();
+  await ec2.send(new StartInstancesCommand({ InstanceIds: [instanceId] }));
+  await waitUntilInstanceRunning({ client: ec2, maxWaitTime: 300 }, { InstanceIds: [instanceId] });
   await messagePoster('Instance started, waiting for ok status');
-  await ec2
-    .waitFor('instanceStatusOk', {
-      InstanceIds: [instanceId],
-    })
-    .promise();
+  await waitUntilInstanceStatusOk({ client: ec2, maxWaitTime: 300 }, { InstanceIds: [instanceId] });
 };
 
 const stopInstance = async (instanceId, ec2) => {
-  await ec2.stopInstances({ InstanceIds: [instanceId] }).promise();
-  await ec2.waitFor('instanceStopped', { InstanceIds: [instanceId] });
+  await ec2.send(new StopInstancesCommand({ InstanceIds: [instanceId] }));
+  await waitUntilInstanceStopped({ client: ec2, maxWaitTime: 300 }, { InstanceIds: [instanceId] });
 };
 
 const stopServers = async (commandRunner, servers) => {
@@ -113,24 +112,25 @@ const runCommand = async (ssm, instanceId, commands) => {
   for (const command of commands) {
     const {
       Command: { CommandId },
-    } = await ssm
-      .sendCommand({
+    } = await ssm.send(
+      new SendCommandCommand({
         InstanceIds: [instanceId],
         DocumentName: 'AWS-RunShellScript',
         Parameters: {
           commands: [command],
         },
-      })
-      .promise();
+      }),
+    );
 
     // Sleep to ensure the command is actually present in aws...
     await new Promise((resolve) => setTimeout(resolve, 5000));
-    const result = await ssm
-      .waitFor('commandExecuted', {
-        InstanceId: instanceId,
-        CommandId,
-      })
-      .promise();
+    await waitUntilCommandExecuted(
+      { client: ssm, maxWaitTime: 300 },
+      { InstanceId: instanceId, CommandId },
+    );
+    const result = await ssm.send(
+      new GetCommandInvocationCommand({ InstanceId: instanceId, CommandId }),
+    );
 
     results.push(result);
   }
