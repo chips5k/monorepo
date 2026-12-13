@@ -237,6 +237,19 @@ h1 {
   margin: 1.5rem 0 0.5rem;
 }
 
+.cv-content details {
+  margin: 1.5rem 0 0.5rem;
+}
+
+.cv-content summary {
+  cursor: pointer;
+}
+
+.cv-content summary h3 {
+  display: inline;
+  margin: 0;
+}
+
 .cv-content p {
   margin: 0.85rem 0;
 }

@@ -27,11 +27,30 @@ const CATEGORIES = [
 
 const GITHUB_BASE = 'https://github.com/chips5k/chips5k.github.io/tree/main';
 
+// Collapse each Experience role into a native <details> without touching the
+// markdown source: reshape the rendered HTML only. Runs at module scope on a
+// static string.
+const collapseExperience = (html: string): string => {
+  const start = html.indexOf('<h2>Experience</h2>');
+  if (start === -1) return html;
+  const end = html.indexOf('<h2>', start + 1);
+  const sectionEnd = end === -1 ? html.length : end;
+  const collapsed = html
+    .slice(start, sectionEnd)
+    .replace(
+      /<h3>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h[23]|\s*$)/g,
+      '<details><summary><h3>$1</h3></summary>$2</details>',
+    );
+  return html.slice(0, start) + collapsed + html.slice(sectionEnd);
+};
+
 // Own static file, not user input. Links get the same new-tab treatment
 // as the rest of the site.
-const cvHtml = marked
-  .parse(cvMarkdown, { async: false })
-  .replace(/<a /g, '<a target="_blank" rel="noreferrer" ');
+const cvHtml = collapseExperience(
+  marked
+    .parse(cvMarkdown, { async: false })
+    .replace(/<a /g, '<a target="_blank" rel="noreferrer" '),
+);
 
 const GitHubIcon = () => (
   <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
