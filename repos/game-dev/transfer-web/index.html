@@ -49,14 +49,21 @@
             delete keyMap[e.key];
           });
 
-          window.addEventListener('wheel', function (e) {
-            var increment = 0.0003;
-
-            camera.zoom += (e.wheelDelta / 120) * increment;
-            if (camera.zoom < 0.00001) {
-              camera.zoom = 0.00001;
-            }
-          });
+          window.addEventListener(
+            'wheel',
+            function (e) {
+              e.preventDefault();
+              // Multiplicative zoom: one wheel detent scales the view ~10%,
+              // uniform at any zoom level. The old additive step (+0.0003
+              // per detent) needed ~170 notches to double the default zoom.
+              var notches = e.deltaY / (e.deltaMode === 1 ? 3 : 100);
+              camera.zoom *= Math.pow(1.1, -notches);
+              if (camera.zoom < 0.00001) {
+                camera.zoom = 0.00001;
+              }
+            },
+            { passive: false },
+          );
 
           window.addEventListener('mousedown', function (e) {
             mouseState.down = true;
