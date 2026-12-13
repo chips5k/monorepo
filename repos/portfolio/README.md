@@ -32,7 +32,7 @@ Drop a `showcase.json` in the project folder:
   "stack": ["TypeScript", "React"],
   "demoUrl": "/demos/my-project/",
   "featured": false,
-  "repoPath": "repos/my-project"
+  "repoPath": "repos/my-category/my-project"
 }
 ```
 

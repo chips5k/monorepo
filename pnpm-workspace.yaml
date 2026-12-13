@@ -1,7 +1,8 @@
 packages:
-  - 'repos/*'
-  - 'repos/tax-calculator/react-client'
-  - 'repos/game-host-automations/*'
+  - 'repos/portfolio'
+  - 'repos/*/*'
+  - 'repos/interviews/tax-calculator/react-client'
+  - 'repos/tools-and-infra/game-host-automations/*'
 
 overrides:
   node-fetch: ^2.7.0

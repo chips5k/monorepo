@@ -28,7 +28,10 @@ const NOT_FOUND_HTML = `<!doctype html>
     <title>Redirecting...</title>
     <script>
       (function (l) {
-        var repo = '/' + l.pathname.split('/')[1];
+        // Root host (bare domain): first path segment is the demo mount.
+        // Project host (/repo-name/): first segment is the repo prefix.
+        var seg = l.pathname.split('/')[1];
+        var repo = seg === 'demos' ? '' : '/' + seg;
         var demo = l.pathname.match(new RegExp('^' + repo + '/demos/([^/]+)/'));
         if (!demo) {
           l.replace(l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') + repo + '/');

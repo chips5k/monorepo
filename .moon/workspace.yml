@@ -2,7 +2,15 @@ $schema: https://moonrepo.dev/schemas/workspace.json
 defaultProject: portfolio
 projects:
   globs:
-    - 'repos/*'
+    # Explicit per-category globs: a bare repos/*/* would junk-register
+    # e.g. repos/portfolio/src, and repos/** warns on every ignored dir.
+    - 'repos/portfolio'
+    - 'repos/interviews/*'
+    - 'repos/kata/*'
+    - 'repos/ai-experiments/*'
+    - 'repos/game-dev/*'
+    - 'repos/tools-and-infra/*'
+    - 'repos/presentations/*'
   sources:
     root: '.'
 vcs:

@@ -13,8 +13,8 @@ Instructions for coding agents working in this monorepo.
 
 ## Layout & Naming
 
-- All projects and exercises live flat under `repos/<project-name>/`. Do not introduce nested category directories.
-- The portfolio site lives at `repos/portfolio/`.
+- Projects live under `repos/<category>/<project-name>/`. Categories: `interviews` (take-homes & interview builds), `kata` (challenges & learning builds), `ai-experiments`, `game-dev` (engines, renderers, canvas games), `tools-and-infra` (utilities & self-hosted ops), `presentations` (talks & workshops). Do not nest deeper than `repos/<category>/<project-name>/`.
+- The portfolio site lives at `repos/portfolio/` (flat — its scripts resolve the workspace root from that depth).
 
 ## Package Manager & Tool Versions
 
@@ -27,17 +27,17 @@ Instructions for coding agents working in this monorepo.
 ## Consolidated JS/TS Configs
 
 - **ESLint & Prettier:** Configured once at root (`eslint.config.mjs`, `.prettierrc`, `.prettierignore`). Never add per-project `.eslintrc*`, `eslint.config.*`, or `.prettierrc*` files.
-- **TypeScript:** Extend `../../tsconfig.base.json` in TS projects. Do **not** convert plain-JS projects to TypeScript unless explicitly asked.
+- **TypeScript:** Extend `../../../tsconfig.base.json` in TS projects. Do **not** convert plain-JS projects to TypeScript unless explicitly asked.
 - **Web bundler:** Use **Vite** (with `base: './'` so `/demos/<slug>/` relative paths work). Do not add `webpack` or `react-scripts`.
-- **Untouched legacy:** `repos/spreadsheet-parser/` is excluded from root ESLint and Prettier; leave it untouched unless explicitly asked.
+- **Untouched legacy:** `repos/interviews/spreadsheet-parser/` is excluded from root ESLint and Prettier; leave it untouched unless explicitly asked.
 
 ## Moon, Go, and Portfolio Catalog
 
-- Register projects with tasks in `repos/<project-name>/moon.yml` (discovered via `repos/*` in `.moon/workspace.yml`). Set an accurate `language:` — inherited tasks and toolchains key off it.
+- Register projects with tasks in `repos/<category>/<project-name>/moon.yml` (discovered via the per-category globs in `.moon/workspace.yml`). Set an accurate `language:` — inherited tasks and toolchains key off it.
 - The **root project** (repo-root `moon.yml`, id `root`) owns repo-wide prettier (`moon run root:format`). Do not add per-project prettier tasks; gofmt is inherited from `.moon/tasks/gofmt.yml`.
 - Git hooks are **moon-managed** (`vcs.hooks` in `.moon/workspace.yml`, synced to `.moon/hooks/`). Never add lefthook/husky or edit `.moon/hooks/*` by hand — regenerate with `moon sync hooks`.
 - Register Go modules in root `go.work`.
-- To list a project in the portfolio, add `repos/<project-name>/showcase.json` with an accurate `repoPath` (`"repos/<project-name>"`) and re-run `node repos/portfolio/scripts/generate-catalog.mjs` (or `moon run portfolio:build`).
+- To list a project in the portfolio, add `repos/<category>/<project-name>/showcase.json` with an accurate `repoPath` (`"repos/<category>/<project-name>"`) and re-run `node repos/portfolio/scripts/generate-catalog.mjs` (or `moon run portfolio:build`).
 - If `showcase.json` sets `demoUrl`, ensure the project builds to `dist/`, `build/`, `react-client/build/`, or `index.html` for `repos/portfolio/scripts/assemble-pages.mjs`, and add its build task to the `deps` of `assemble` in `repos/portfolio/moon.yml` (static `index.html` demos don't need one).
 - Read `docs/moon.md` for the full architecture and task/hook conventions (dev = `preset: server`, CI-excluded tasks use `runInCI: false`, etc.).
 

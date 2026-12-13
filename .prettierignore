@@ -5,4 +5,4 @@ _site/
 .moon/
 pnpm-lock.yaml
 repos/portfolio/src/generated/catalog.json
-repos/spreadsheet-parser/
+repos/interviews/spreadsheet-parser/

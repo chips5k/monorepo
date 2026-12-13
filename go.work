@@ -1,12 +1,12 @@
 go 1.27.0
 
 use (
-	./repos/advent-of-code/misc
-	./repos/go-booking-api
-	./repos/go-chip8-emulator
-	./repos/go-hdr
-	./repos/go-llm
-	./repos/gophercises
-	./repos/gophercises/link
-	./repos/observability-stack/apps/order
+	./repos/ai-experiments/go-llm
+	./repos/interviews/go-booking-api
+	./repos/kata/advent-of-code/misc
+	./repos/kata/go-chip8-emulator
+	./repos/kata/gophercises
+	./repos/kata/gophercises/link
+	./repos/tools-and-infra/go-hdr
+	./repos/tools-and-infra/observability-stack/apps/order
 )

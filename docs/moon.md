@@ -28,26 +28,34 @@ automatically, so there is no manual install step.
 
 ## Workspace structure
 
-| File                    | Purpose                                                                                                 |
-| ----------------------- | ------------------------------------------------------------------------------------------------------- |
-| `.moon/workspace.yml`   | Registers projects and configures git hooks.                                                            |
-| `.moon/toolchains.yml`  | Pins + auto-installs tool versions (node `~26`, pnpm `~12.26`, go `~1.27`, python `~3.12`, uv `~0.12`). |
-| `.moon/tasks/gofmt.yml` | Tasks inherited by every `language: go` project.                                                        |
-| `moon.yml` (repo root)  | The **root project** — repo-wide tasks live here.                                                       |
-| `repos/<name>/moon.yml` | Per-project registration: language, layer, stack, tasks.                                                |
-| `.prototools`           | Pins `moon` — the version CI installs via moonrepo/setup-toolchain.                                     |
+| File                               | Purpose                                                                                                 |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `.moon/workspace.yml`              | Registers projects and configures git hooks.                                                            |
+| `.moon/toolchains.yml`             | Pins + auto-installs tool versions (node `~26`, pnpm `~12.26`, go `~1.27`, python `~3.12`, uv `~0.12`). |
+| `.moon/tasks/gofmt.yml`            | Tasks inherited by every `language: go` project.                                                        |
+| `moon.yml` (repo root)             | The **root project** — repo-wide tasks live here.                                                       |
+| `repos/<category>/<name>/moon.yml` | Per-project registration: language, layer, stack, tasks.                                                |
+| `.prototools`                      | Pins `moon` — the version CI installs via moonrepo/setup-toolchain.                                     |
 
 ### Project discovery
 
 ```yaml
 projects:
   globs:
-    - 'repos/*' # every folder under repos/ with a moon.yml
+    # Explicit per-category globs (a bare repos/** would warn on every
+    # ignored dir; repos/*/* would junk-register e.g. repos/portfolio/src)
+    - 'repos/portfolio'
+    - 'repos/interviews/*'
+    - 'repos/kata/*'
+    - 'repos/ai-experiments/*'
+    - 'repos/game-dev/*'
+    - 'repos/tools-and-infra/*'
+    - 'repos/presentations/*'
   sources:
     root: '.' # the repo root itself, named "root"
 ```
 
-- A folder under `repos/*` becomes a **project** when it has a `moon.yml`
+- A folder matched by a category glob becomes a **project** when it has a `moon.yml`
   with (at minimum) a `language:`. Without one it's still discovered, but it
   gets no tasks and no inherited tooling — always add the file.
 - The **root project** (`sources.root`) exists so repo-wide concerns (root
@@ -79,7 +87,7 @@ formatting/tooling — keep it accurate: `javascript`, `typescript`, `go`,
   through `uvx` so no project-level dependency changes are needed
   (`uvx ruff format [--check] .`).
 - Exceptions:
-  - `repos/spreadsheet-parser/` is excluded from prettier/eslint via
+  - `repos/interviews/spreadsheet-parser/` is excluded from prettier/eslint via
     `.prettierignore` (legacy, left untouched).
 
 ### Task conventions
@@ -190,7 +198,7 @@ Moon keeps both in sync (`go.work sync`, workspace dependency installs).
 
 ## Adding a new project
 
-1. `mkdir repos/<name>/` and add `moon.yml`:
+1. `mkdir repos/<category>/<name>/` and add `moon.yml`:
    ```yaml
    $schema: https://moonrepo.dev/schemas/project.json
    language: typescript # go | javascript | python | cplusplus | unknown
@@ -203,7 +211,7 @@ Moon keeps both in sync (`go.work sync`, workspace dependency installs).
    ```
 2. JS/TS → add `package.json` (workspace via `pnpm-workspace.yaml`, no lockfiles,
    no per-project eslint/prettier configs; TS projects extend
-   `../../tsconfig.base.json`).
+   `../../../tsconfig.base.json`).
 3. Go → add the module to `go.work`.
 4. Portfolio listing → add `showcase.json` (`repoPath`, optional `demoUrl`
    with a build task producing `dist/`, `build/`, or `index.html`).

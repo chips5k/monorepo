@@ -8,8 +8,8 @@ Monorepo for portfolio projects, web demos, Go tools, systems labs, and exercise
 .
 ├── .moon/              # Moon workspace config, toolchain pins, inherited tasks, git hooks
 ├── .github/workflows/  # CI, Pages deploy, security, releases
-├── repos/              # All projects and exercises (flat under repos/*)
-│   ├── portfolio/      # The portfolio site (see repos/portfolio/README.md)
+├── repos/              # All projects under category dirs: repos/<category>/<name>
+│   ├── portfolio/      # The portfolio site, flat (see repos/portfolio/README.md)
 │   └── ...
 ├── docs/moon.md        # How this monorepo works with moon
 ├── go.work             # Multi-module Go workspace
@@ -36,7 +36,7 @@ Monorepo for portfolio projects, web demos, Go tools, systems labs, and exercise
 
 ## Using Moon
 
-Moon discovers every folder under `repos/*` with a `moon.yml`, plus the repo root (project id `root`). Tasks are defined per project. Formatting runs once from the root (`moon run root:format`) so root configs apply everywhere; Go projects inherit gofmt from `.moon/tasks/gofmt.yml`.
+Moon discovers every project folder `repos/<category>/<name>` with a `moon.yml`, plus the repo root (project id `root`). Tasks are defined per project. Formatting runs once from the root (`moon run root:format`) so root configs apply everywhere; Go projects inherit gofmt from `.moon/tasks/gofmt.yml`.
 
 | Command                                    | What it does                                    |
 | ------------------------------------------ | ----------------------------------------------- |
@@ -52,7 +52,7 @@ Root `package.json` shortcuts (`pnpm build`, `pnpm test`, `pnpm lint`, `pnpm typ
 
 ### Adding a New Project
 
-1. Create `repos/<project-name>/` (flat, no category folders).
+1. Create `repos/<category>/<project-name>/` (categories: `interviews`, `kata`, `ai-experiments`, `game-dev`, `tools-and-infra`, `presentations`; add new ones to the globs in `.moon/workspace.yml`).
 2. Add a `moon.yml` with a `language:` so moon runs its `build` / `test` / `typecheck` in `moon ci`.
 3. JS/TS: add a `package.json` (no lockfile, no `packageManager` field). Root eslint, prettier, and tsconfig govern the whole repo, so skip per-project configs. Use Vite with `base: './'` for web frontends.
 4. Go: add the module to `go.work`.

@@ -1,0 +1,9 @@
+{
+  "id": "math-solver",
+  "title": "Math Solver",
+  "summary": "Strongly-typed TypeScript mathematical expression lexer, AST parser, and Reverse Polish Notation (RPN) evaluator.",
+  "category": "web-demo",
+  "stack": ["TypeScript", "AST", "RPN", "Vite"],
+  "featured": false,
+  "repoPath": "repos/kata/math-solver"
+}

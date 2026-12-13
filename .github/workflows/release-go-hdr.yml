@@ -25,4 +25,4 @@ jobs:
         run: moon run go-hdr:build-windows
       - uses: softprops/action-gh-release@v2
         with:
-          files: repos/go-hdr/go-hdr-windows-amd64.exe
+          files: repos/tools-and-infra/go-hdr/go-hdr-windows-amd64.exe

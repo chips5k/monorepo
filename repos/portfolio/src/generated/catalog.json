@@ -12,7 +12,7 @@
     ],
     "demoUrl": "/demos/imagene-web/",
     "featured": true,
-    "repoPath": "repos/imagene-web"
+    "repoPath": "repos/ai-experiments/imagene-web"
   },
   {
     "id": "imposterlab",
@@ -27,7 +27,7 @@
     ],
     "demoUrl": "/demos/imposterlab/",
     "featured": true,
-    "repoPath": "repos/imposterlab"
+    "repoPath": "repos/interviews/imposterlab"
   },
   {
     "id": "booking-uploader",
@@ -40,7 +40,7 @@
       "Styled Components"
     ],
     "featured": false,
-    "repoPath": "repos/booking-csv-uploader"
+    "repoPath": "repos/interviews/booking-csv-uploader"
   },
   {
     "id": "canvas-engine",
@@ -53,7 +53,7 @@
     ],
     "demoUrl": "/demos/canvas-engine/",
     "featured": false,
-    "repoPath": "repos/canvas-engine-2d"
+    "repoPath": "repos/game-dev/canvas-engine-2d"
   },
   {
     "id": "chip8-emulator",
@@ -67,7 +67,7 @@
     ],
     "demoUrl": null,
     "featured": false,
-    "repoPath": "repos/go-chip8-emulator"
+    "repoPath": "repos/kata/go-chip8-emulator"
   },
   {
     "id": "game-host-automations",
@@ -82,7 +82,7 @@
     ],
     "demoUrl": null,
     "featured": false,
-    "repoPath": "repos/game-host-automations"
+    "repoPath": "repos/tools-and-infra/game-host-automations"
   },
   {
     "id": "go-hdr",
@@ -97,7 +97,7 @@
     "demoUrl": null,
     "releaseUrl": "https://github.com/chips5k/chips5k.github.io/releases",
     "featured": false,
-    "repoPath": "repos/go-hdr"
+    "repoPath": "repos/tools-and-infra/go-hdr"
   },
   {
     "id": "go-llm-cli",
@@ -111,7 +111,7 @@
     ],
     "demoUrl": null,
     "featured": false,
-    "repoPath": "repos/go-llm"
+    "repoPath": "repos/ai-experiments/go-llm"
   },
   {
     "id": "math-solver",
@@ -125,7 +125,7 @@
       "Vite"
     ],
     "featured": false,
-    "repoPath": "repos/math-solver"
+    "repoPath": "repos/kata/math-solver"
   },
   {
     "id": "nn-carl",
@@ -138,7 +138,7 @@
     ],
     "demoUrl": null,
     "featured": false,
-    "repoPath": "repos/nn-carl"
+    "repoPath": "repos/ai-experiments/nn-carl"
   },
   {
     "id": "opengl-renderer",
@@ -152,7 +152,7 @@
     ],
     "demoUrl": null,
     "featured": false,
-    "repoPath": "repos/opengl-renderer"
+    "repoPath": "repos/game-dev/opengl-renderer"
   },
   {
     "id": "spreadsheet-parser",
@@ -165,7 +165,7 @@
     ],
     "demoUrl": null,
     "featured": false,
-    "repoPath": "repos/spreadsheet-parser"
+    "repoPath": "repos/interviews/spreadsheet-parser"
   },
   {
     "id": "tax-calculator",
@@ -178,7 +178,7 @@
       "Vite"
     ],
     "featured": false,
-    "repoPath": "repos/tax-calculator"
+    "repoPath": "repos/interviews/tax-calculator"
   },
   {
     "id": "tmx-map-loader",
@@ -192,7 +192,7 @@
     ],
     "demoUrl": "/demos/tmx-map-loader/",
     "featured": false,
-    "repoPath": "repos/tmx-map-loader"
+    "repoPath": "repos/game-dev/tmx-map-loader"
   },
   {
     "id": "llm-from-scratch",
@@ -206,7 +206,7 @@
     ],
     "demoUrl": null,
     "featured": false,
-    "repoPath": "repos/llm-from-scratch"
+    "repoPath": "repos/ai-experiments/llm-from-scratch"
   },
   {
     "id": "transfer-game",
@@ -220,6 +220,6 @@
     ],
     "demoUrl": "/demos/transfer-game/",
     "featured": false,
-    "repoPath": "repos/transfer-web"
+    "repoPath": "repos/game-dev/transfer-web"
   }
 ]
