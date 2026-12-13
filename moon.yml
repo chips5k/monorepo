@@ -10,12 +10,11 @@ workspace:
     include: []
 tasks:
   format:
-    command: 'pnpm'
-    args:
-      - exec
-      - prettier
-      - '--write'
-      - '.'
+    # git drives the file list so every .gitignore (nested ones included) is
+    # honored; prettier's '.' walk reads only the root one and crashed with
+    # EACCES on the gitignored observability-stack/.volumes dir.
+    # shortcut: a tracked file deleted without staging breaks the list; git add -A and rerun.
+    script: 'git ls-files --cached --others --exclude-standard -z | xargs -0 -r pnpm exec prettier --write --ignore-unknown'
     # Repo-wide inputs so moon ci's affected tracking always schedules this
     # (root tasks default to no inputs, which makes them never "affected").
     # node_modules is excluded because custom inputs override moon's defaults.
@@ -26,12 +25,7 @@ tasks:
       cache: false
       runInCI: false
   format-check:
-    command: 'pnpm'
-    args:
-      - exec
-      - prettier
-      - '--check'
-      - '.'
+    script: 'git ls-files --cached --others --exclude-standard -z | xargs -0 -r pnpm exec prettier --check --ignore-unknown'
     inputs:
       - '**/*'
       - '!**/node_modules/**'

@@ -11,6 +11,8 @@ export default [
       '**/build/**',
       '**/_site/**',
       '**/.moon/**',
+      '**/.volumes/**',
+      '**/.venv/**',
       '**/generated/**',
       'repos/spreadsheet-parser/**',
       'repos/imagene-web/public/ghspa.js',
