@@ -3,7 +3,6 @@
     "id": "imagene-web",
     "title": "Imagene Web",
     "summary": "Interactive in-browser genetic programming studio that evolves mathematical expressions into procedural RGB imagery.",
-    "category": "web-demo",
     "stack": [
       "React",
       "Redux",
@@ -12,13 +11,13 @@
     ],
     "demoUrl": "/demos/imagene-web/",
     "featured": true,
-    "repoPath": "repos/ai-experiments/imagene-web"
+    "repoPath": "repos/ai-experiments/imagene-web",
+    "category": "ai-experiments"
   },
   {
     "id": "imposterlab",
     "title": "Imposterlab",
     "summary": "10-foot TV streaming interface replica with full keyboard navigation and mocked media catalog API.",
-    "category": "web-demo",
     "stack": [
       "React",
       "Styled Components",
@@ -27,39 +26,39 @@
     ],
     "demoUrl": "/demos/imposterlab/",
     "featured": true,
-    "repoPath": "repos/interviews/imposterlab"
+    "repoPath": "repos/interviews/imposterlab",
+    "category": "interviews"
   },
   {
     "id": "booking-uploader",
     "title": "Booking CSV Uploader",
     "summary": "React drag-and-drop CSV booking importer and schedule conflict diary.",
-    "category": "assessment",
     "stack": [
       "React",
       "Vite",
       "Styled Components"
     ],
     "featured": false,
-    "repoPath": "repos/interviews/booking-csv-uploader"
+    "repoPath": "repos/interviews/booking-csv-uploader",
+    "category": "interviews"
   },
   {
     "id": "canvas-engine",
     "title": "Canvas Engine 2D",
     "summary": "Lightweight TypeScript 2D game loop, sprite, and canvas rendering engine.",
-    "category": "game-dev",
     "stack": [
       "TypeScript",
       "HTML5 Canvas"
     ],
     "demoUrl": "/demos/canvas-engine/",
     "featured": false,
-    "repoPath": "repos/game-dev/canvas-engine-2d"
+    "repoPath": "repos/game-dev/canvas-engine-2d",
+    "category": "game-dev"
   },
   {
     "id": "chip8-emulator",
     "title": "CHIP-8 Emulator",
     "summary": "Terminal-based CHIP-8 virtual machine and opcode interpreter written in Go.",
-    "category": "native",
     "stack": [
       "Go",
       "tcell",
@@ -67,13 +66,13 @@
     ],
     "demoUrl": null,
     "featured": false,
-    "repoPath": "repos/kata/go-chip8-emulator"
+    "repoPath": "repos/kata/go-chip8-emulator",
+    "category": "kata"
   },
   {
     "id": "game-host-automations",
     "title": "Game Host Automations",
     "summary": "On-demand AWS EC2/SSM game server orchestration via Slack & Discord ChatOps (AWS SAM).",
-    "category": "infra",
     "stack": [
       "AWS SAM",
       "Lambda",
@@ -82,13 +81,13 @@
     ],
     "demoUrl": null,
     "featured": false,
-    "repoPath": "repos/tools-and-infra/game-host-automations"
+    "repoPath": "repos/tools-and-infra/game-host-automations",
+    "category": "tools-and-infra"
   },
   {
     "id": "go-hdr",
     "title": "Go HDR",
     "summary": "Lightweight Windows desktop utility (Go + Fyne) to toggle HDR mode per monitor.",
-    "category": "native",
     "stack": [
       "Go",
       "Fyne",
@@ -97,13 +96,13 @@
     "demoUrl": null,
     "releaseUrl": "https://github.com/chips5k/chips5k.github.io/releases",
     "featured": false,
-    "repoPath": "repos/tools-and-infra/go-hdr"
+    "repoPath": "repos/tools-and-infra/go-hdr",
+    "category": "tools-and-infra"
   },
   {
     "id": "go-llm-cli",
     "title": "Go LLM CLI",
     "summary": "Command-line interface in Go for interacting with local LLM inference servers.",
-    "category": "ai",
     "stack": [
       "Go",
       "CLI",
@@ -111,13 +110,13 @@
     ],
     "demoUrl": null,
     "featured": false,
-    "repoPath": "repos/ai-experiments/go-llm"
+    "repoPath": "repos/ai-experiments/go-llm",
+    "category": "ai-experiments"
   },
   {
     "id": "math-solver",
     "title": "Math Solver",
     "summary": "Strongly-typed TypeScript mathematical expression lexer, AST parser, and Reverse Polish Notation (RPN) evaluator.",
-    "category": "web-demo",
     "stack": [
       "TypeScript",
       "AST",
@@ -125,26 +124,26 @@
       "Vite"
     ],
     "featured": false,
-    "repoPath": "repos/kata/math-solver"
+    "repoPath": "repos/kata/math-solver",
+    "category": "kata"
   },
   {
     "id": "nn-carl",
     "title": "NN Carl",
     "summary": "From-scratch JavaScript neural network experiment for learning backpropagation.",
-    "category": "ai",
     "stack": [
       "JavaScript",
       "Neural Networks"
     ],
     "demoUrl": null,
     "featured": false,
-    "repoPath": "repos/ai-experiments/nn-carl"
+    "repoPath": "repos/ai-experiments/nn-carl",
+    "category": "ai-experiments"
   },
   {
     "id": "opengl-renderer",
     "title": "OpenGL Renderer",
     "summary": "3D C++/CMake OpenGL renderer with custom shaders and camera controls.",
-    "category": "game-dev",
     "stack": [
       "C++",
       "OpenGL",
@@ -152,39 +151,39 @@
     ],
     "demoUrl": null,
     "featured": false,
-    "repoPath": "repos/game-dev/opengl-renderer"
+    "repoPath": "repos/game-dev/opengl-renderer",
+    "category": "game-dev"
   },
   {
     "id": "spreadsheet-parser",
     "title": "Spreadsheet Formula Parser",
     "summary": "TypeScript CSV spreadsheet evaluator supporting nested cell references and arithmetic formulas.",
-    "category": "assessment",
     "stack": [
       "TypeScript",
       "Vitest"
     ],
     "demoUrl": null,
     "featured": false,
-    "repoPath": "repos/interviews/spreadsheet-parser"
+    "repoPath": "repos/interviews/spreadsheet-parser",
+    "category": "interviews"
   },
   {
     "id": "tax-calculator",
     "title": "Tax & Payslip Calculator",
     "summary": "Payee management and Australian tax/payslip generator built with React & Material UI.",
-    "category": "assessment",
     "stack": [
       "React",
       "Material UI",
       "Vite"
     ],
     "featured": false,
-    "repoPath": "repos/interviews/tax-calculator"
+    "repoPath": "repos/interviews/tax-calculator",
+    "category": "interviews"
   },
   {
     "id": "tmx-map-loader",
     "title": "TMX Map Loader",
     "summary": "Tiled (.tmx) XML tilemap parser with rigid-body collision and player movement prototype.",
-    "category": "game-dev",
     "stack": [
       "JavaScript",
       "Tiled TMX",
@@ -192,13 +191,13 @@
     ],
     "demoUrl": "/demos/tmx-map-loader/",
     "featured": false,
-    "repoPath": "repos/game-dev/tmx-map-loader"
+    "repoPath": "repos/game-dev/tmx-map-loader",
+    "category": "game-dev"
   },
   {
     "id": "llm-from-scratch",
     "title": "Toy LLM From Scratch",
     "summary": "Transformer language model implemented from scratch in Python using uv.",
-    "category": "ai",
     "stack": [
       "Python",
       "uv",
@@ -206,13 +205,13 @@
     ],
     "demoUrl": null,
     "featured": false,
-    "repoPath": "repos/ai-experiments/llm-from-scratch"
+    "repoPath": "repos/ai-experiments/llm-from-scratch",
+    "category": "ai-experiments"
   },
   {
     "id": "transfer-game",
     "title": "Transfer Game",
     "summary": "Orbital mechanics simulation in HTML5 Canvas exploring Hohmann transfer trajectories and gravitational interactions.",
-    "category": "game-dev",
     "stack": [
       "HTML5 Canvas",
       "JavaScript",
@@ -220,6 +219,7 @@
     ],
     "demoUrl": "/demos/transfer-game/",
     "featured": false,
-    "repoPath": "repos/game-dev/transfer-web"
+    "repoPath": "repos/game-dev/transfer-web",
+    "category": "game-dev"
   }
 ]

@@ -2,7 +2,6 @@
   "id": "llm-from-scratch",
   "title": "Toy LLM From Scratch",
   "summary": "Transformer language model implemented from scratch in Python using uv.",
-  "category": "ai",
   "stack": ["Python", "uv", "Transformers"],
   "demoUrl": null,
   "featured": false,

@@ -2,7 +2,6 @@
   "id": "tax-calculator",
   "title": "Tax & Payslip Calculator",
   "summary": "Payee management and Australian tax/payslip generator built with React & Material UI.",
-  "category": "assessment",
   "stack": ["React", "Material UI", "Vite"],
   "featured": false,
   "repoPath": "repos/interviews/tax-calculator"

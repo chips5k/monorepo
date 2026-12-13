@@ -26,7 +26,14 @@ function findShowcaseFiles(dir, results = []) {
 }
 
 const files = findShowcaseFiles(rootDir).sort();
-const items = files.map((file) => JSON.parse(fs.readFileSync(file, 'utf8')));
+// The folder grouping (repos/<category>/<project>) is the single source of
+// category truth — showcase.json files carry no category field.
+const items = files.map((file) => {
+  const item = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const parts = path.relative(rootDir, file).split(path.sep);
+  item.category = parts.length >= 4 ? parts[1] : 'misc';
+  return item;
+});
 
 items.sort(
   (a, b) =>

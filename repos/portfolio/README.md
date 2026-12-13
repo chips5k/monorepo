@@ -28,7 +28,6 @@ Drop a `showcase.json` in the project folder:
   "id": "my-project",
   "title": "My Project",
   "summary": "Short one-line description.",
-  "category": "web-apps",
   "stack": ["TypeScript", "React"],
   "demoUrl": "/demos/my-project/",
   "featured": false,
@@ -37,6 +36,7 @@ Drop a `showcase.json` in the project folder:
 ```
 
 - `repoPath` is the project folder path from the repo root.
+- The site section/category is derived from the folder (`repos/<category>/<project>/`); there is no per-project category field.
 - `demoUrl` is optional. When set, `scripts/assemble-pages.mjs` looks for a `dist/`, `build/`, `react-client/build/`, or `index.html` in that folder and copies it to `_site/demos/<slug>/` at deploy time, so the demo is live on the Pages site.
 
 ## Deployment

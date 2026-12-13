@@ -2,7 +2,6 @@
   "id": "chip8-emulator",
   "title": "CHIP-8 Emulator",
   "summary": "Terminal-based CHIP-8 virtual machine and opcode interpreter written in Go.",
-  "category": "native",
   "stack": ["Go", "tcell", "Emulation"],
   "demoUrl": null,
   "featured": false,

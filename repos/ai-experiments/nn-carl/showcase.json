@@ -2,7 +2,6 @@
   "id": "nn-carl",
   "title": "NN Carl",
   "summary": "From-scratch JavaScript neural network experiment for learning backpropagation.",
-  "category": "ai",
   "stack": ["JavaScript", "Neural Networks"],
   "demoUrl": null,
   "featured": false,
