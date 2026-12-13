@@ -17,14 +17,11 @@ tasks:
     options:
       runInCI: false
   # Invoked by release-go-hdr.yml to build the released Windows binary.
-  # moon ci must not attempt it on ubuntu runners (fyne cgo has no system
-  # GLFW headers there, same reason build/test are CI-excluded), so the
-  # condition check skips it there; the release workflow's windows runner
-  # fails the check and the task runs.
+  # runInCI: false — moon ci must never schedule it (local and ubuntu
+  # runners lack the windows cgo toolchain fyne needs, same reason
+  # build/test are CI-excluded); the release workflow invokes it directly
+  # on its windows runner.
   build-windows:
-    checks:
-      - check: 'condition'
-        script: 'test "${GITHUB_ACTIONS:-}" = "true" && test "${RUNNER_OS:-}" != "Windows"'
     command: go
     args:
       - build
@@ -36,4 +33,5 @@ tasks:
       GOOS: windows
       GOARCH: amd64
     options:
+      runInCI: false
       cache: false
