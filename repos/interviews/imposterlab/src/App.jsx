@@ -7,6 +7,7 @@ import { PlayCircle as Logo } from '@styled-icons/ionicons-sharp';
 
 import Rack from './components/Rack';
 import Rotator from './components/Rotator';
+import KeyPad from './components/KeyPad';
 
 const Header = styled.header`
   background: black;
@@ -267,6 +268,7 @@ const App = () => {
         </Focuser>
       </FocusFrame>
       <BottonFade />
+      <KeyPad />
     </StateProvider>
   );
 };
