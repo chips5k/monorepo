@@ -19,7 +19,10 @@
  */
 
 (function (l, projectPages) {
-  var repo = projectPages ? '/' + l.pathname.split('/')[1] : '';
+  // Auto-detect host: at the bare domain the first segment is the demo
+  // mount (no repo prefix); under /<repo>/ it is the repo name.
+  var seg = l.pathname.split('/')[1];
+  var repo = projectPages && seg !== 'demos' ? '/' + seg : '';
 
   /* redirect all 404 trafic to index.html */
   function redirect() {
