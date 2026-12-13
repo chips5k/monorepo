@@ -38,7 +38,7 @@ Instructions for coding agents working in this monorepo.
 - Git hooks are **moon-managed** (`vcs.hooks` in `.moon/workspace.yml`, synced to `.moon/hooks/`). Never add lefthook/husky or edit `.moon/hooks/*` by hand — regenerate with `moon sync hooks`.
 - Register Go modules in root `go.work`.
 - To list a project in the portfolio, add `repos/<project-name>/showcase.json` with an accurate `repoPath` (`"repos/<project-name>"`) and re-run `node repos/portfolio/scripts/generate-catalog.mjs` (or `moon run portfolio:build`).
-- If `showcase.json` sets `demoUrl`, ensure the project builds to `dist/`, `build/`, `react-client/build/`, or `index.html` for `repos/portfolio/scripts/assemble-pages.mjs`.
+- If `showcase.json` sets `demoUrl`, ensure the project builds to `dist/`, `build/`, `react-client/build/`, or `index.html` for `repos/portfolio/scripts/assemble-pages.mjs`, and add its build task to the `deps` of `assemble` in `repos/portfolio/moon.yml` (static `index.html` demos don't need one).
 - Read `docs/moon.md` for the full architecture and task/hook conventions (dev = `preset: server`, CI-excluded tasks use `runInCI: false`, etc.).
 
 ## Verification

@@ -41,4 +41,4 @@ Drop a `showcase.json` in the project folder:
 
 ## Deployment
 
-On every push to `main`, `pages.yml` runs `moon run portfolio:assemble` (build plus demo assembly) and publishes `_site/` to GitHub Pages.
+On every push to `main`, `pages.yml` runs `moon run portfolio:assemble`, which builds the portfolio plus every catalogued demo with a build task, merges them into `_site/`, and publishes it to GitHub Pages. Adding a demo? Give the project a `build` moon task and list it in the `assemble` deps (see `moon.yml`).

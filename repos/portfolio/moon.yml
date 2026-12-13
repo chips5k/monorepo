@@ -14,11 +14,22 @@ tasks:
     command: pnpm run typecheck
   # Deploy artifact step for pages.yml: builds first, then merges portfolio
   # dist + demo dists into the workspace-root _site/ GitHub Pages artifact.
+  # deps: every catalogued demo with a build task, so CI produces real build
+  # output instead of falling back to each project's dev-mode index.html.
+  # Static demos (raw index.html, e.g. canvas-engine) need no build dep.
   assemble:
     command: node
     args:
       - scripts/assemble-pages.mjs
     deps:
       - build
+      - imposterlab:build
+      - imagene-web:build
+      - booking-csv-uploader:build
+      - canvas-engine-2d:build
+      - math-solver:build
+      - tax-calculator:build
+      - tmx-map-loader:build
+      - transfer-web:build
     options:
       cache: false
