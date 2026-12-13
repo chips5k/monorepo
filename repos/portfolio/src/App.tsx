@@ -140,8 +140,8 @@ export default function App() {
           <span className="eyebrow">Callem Pittard · @chips5k</span>
           <h1>Engineering Leader · Full-stack Engineer · SRE</h1>
           <p className="lead">
-            Fifteen-plus years across frontend, full-stack, platform and reliability engineering,
-            and the live projects and demos I build along the way.
+            15+ years across frontend, full-stack, platform and reliability engineering, and the
+            live projects and demos I've built along the way.
           </p>
           <div className="hero-actions">
             <a className="btn primary" href="#projects">
