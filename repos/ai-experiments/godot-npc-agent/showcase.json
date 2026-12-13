@@ -1,0 +1,8 @@
+{
+  "id": "godot-npc-agent",
+  "title": "LLM NPCs",
+  "summary": "Godot 4 experiment prototyping autonomous NPC dialogue and decision-making driven by local LLM agent loops.",
+  "stack": ["Godot", "GDScript", "Local LLMs"],
+  "featured": false,
+  "repoPath": "repos/ai-experiments/godot-npc-agent"
+}

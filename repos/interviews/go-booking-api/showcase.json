@@ -1,0 +1,8 @@
+{
+  "id": "go-booking-api",
+  "title": "Go Booking API",
+  "summary": "REST API for booking management built with Go, containerized with Docker and configured for AWS Elastic Beanstalk.",
+  "stack": ["Go", "Docker", "AWS"],
+  "featured": false,
+  "repoPath": "repos/interviews/go-booking-api"
+}

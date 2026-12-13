@@ -1,0 +1,8 @@
+{
+  "id": "advent-of-code",
+  "title": "Advent of Code 2025",
+  "summary": "Go solutions to the Advent of Code 2025 puzzles, one directory per day.",
+  "stack": ["Go"],
+  "featured": false,
+  "repoPath": "repos/kata/advent-of-code"
+}

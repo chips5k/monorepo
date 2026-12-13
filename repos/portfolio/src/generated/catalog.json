@@ -30,6 +30,17 @@
     "category": "interviews"
   },
   {
+    "id": "advent-of-code",
+    "title": "Advent of Code 2025",
+    "summary": "Go solutions to the Advent of Code 2025 puzzles, one directory per day.",
+    "stack": [
+      "Go"
+    ],
+    "featured": false,
+    "repoPath": "repos/kata/advent-of-code",
+    "category": "kata"
+  },
+  {
     "id": "booking-uploader",
     "title": "Booking CSV Uploader",
     "summary": "React drag-and-drop CSV booking importer and schedule conflict diary.",
@@ -85,6 +96,19 @@
     "category": "tools-and-infra"
   },
   {
+    "id": "go-booking-api",
+    "title": "Go Booking API",
+    "summary": "REST API for booking management built with Go, containerized with Docker and configured for AWS Elastic Beanstalk.",
+    "stack": [
+      "Go",
+      "Docker",
+      "AWS"
+    ],
+    "featured": false,
+    "repoPath": "repos/interviews/go-booking-api",
+    "category": "interviews"
+  },
+  {
     "id": "go-hdr",
     "title": "Go HDR",
     "summary": "Lightweight Windows desktop utility (Go + Fyne) to toggle HDR mode per monitor.",
@@ -114,6 +138,57 @@
     "category": "ai-experiments"
   },
   {
+    "id": "gophercises",
+    "title": "Gophercises",
+    "summary": "Solutions to the gophercises.com exercises: quiz, URL shortener, choose-your-own-adventure, link parser and more.",
+    "stack": [
+      "Go"
+    ],
+    "featured": false,
+    "repoPath": "repos/kata/gophercises",
+    "category": "kata"
+  },
+  {
+    "id": "linux-containers",
+    "title": "Linux & Containers from First Principles",
+    "summary": "Workshop and technical talk showing how Linux containers work via native kernel primitives — chroot, namespaces and cgroups — rather than Docker magic.",
+    "stack": [
+      "Linux",
+      "Shell",
+      "namespaces",
+      "cgroups"
+    ],
+    "featured": false,
+    "repoPath": "repos/presentations/linux-containers",
+    "category": "presentations"
+  },
+  {
+    "id": "godot-npc-agent",
+    "title": "LLM NPCs",
+    "summary": "Godot 4 experiment prototyping autonomous NPC dialogue and decision-making driven by local LLM agent loops.",
+    "stack": [
+      "Godot",
+      "GDScript",
+      "Local LLMs"
+    ],
+    "featured": false,
+    "repoPath": "repos/ai-experiments/godot-npc-agent",
+    "category": "ai-experiments"
+  },
+  {
+    "id": "local-rag-service",
+    "title": "Local RAG Service",
+    "summary": "Local Retrieval-Augmented Generation stack running private GGUF models with live web search and tool-calling.",
+    "stack": [
+      "Llama.cpp",
+      "SearXNG",
+      "Docker"
+    ],
+    "featured": false,
+    "repoPath": "repos/ai-experiments/local-rag-service",
+    "category": "ai-experiments"
+  },
+  {
     "id": "math-solver",
     "title": "Math Solver",
     "summary": "Strongly-typed TypeScript mathematical expression lexer, AST parser, and Reverse Polish Notation (RPN) evaluator.",
@@ -139,6 +214,20 @@
     "featured": false,
     "repoPath": "repos/ai-experiments/nn-carl",
     "category": "ai-experiments"
+  },
+  {
+    "id": "observability-stack",
+    "title": "Observability Stack",
+    "summary": "Self-hosted observability lab approximating a production topology to experiment with alert rules, SLOs and telemetry scraping.",
+    "stack": [
+      "Docker",
+      "Prometheus",
+      "Grafana",
+      "Go"
+    ],
+    "featured": false,
+    "repoPath": "repos/tools-and-infra/observability-stack",
+    "category": "tools-and-infra"
   },
   {
     "id": "opengl-renderer",

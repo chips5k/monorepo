@@ -1,0 +1,8 @@
+{
+  "id": "observability-stack",
+  "title": "Observability Stack",
+  "summary": "Self-hosted observability lab approximating a production topology to experiment with alert rules, SLOs and telemetry scraping.",
+  "stack": ["Docker", "Prometheus", "Grafana", "Go"],
+  "featured": false,
+  "repoPath": "repos/tools-and-infra/observability-stack"
+}

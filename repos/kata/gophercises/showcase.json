@@ -1,0 +1,8 @@
+{
+  "id": "gophercises",
+  "title": "Gophercises",
+  "summary": "Solutions to the gophercises.com exercises: quiz, URL shortener, choose-your-own-adventure, link parser and more.",
+  "stack": ["Go"],
+  "featured": false,
+  "repoPath": "repos/kata/gophercises"
+}

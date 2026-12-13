@@ -1,0 +1,8 @@
+{
+  "id": "local-rag-service",
+  "title": "Local RAG Service",
+  "summary": "Local Retrieval-Augmented Generation stack running private GGUF models with live web search and tool-calling.",
+  "stack": ["Llama.cpp", "SearXNG", "Docker"],
+  "featured": false,
+  "repoPath": "repos/ai-experiments/local-rag-service"
+}
