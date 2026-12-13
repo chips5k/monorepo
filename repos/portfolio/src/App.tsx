@@ -141,8 +141,8 @@ export default function App() {
           <h1>Engineering Leader · Full-stack Engineer · SRE</h1>
           <p className="lead">
             15+ years across engineering management/leadership, frontend, full-stack, platform and
-            reliability engineering, and the projects, experiments, tools and demos I've built
-            along the way.
+            reliability engineering, and the projects, experiments, tools and demos I've built along
+            the way.
           </p>
           <div className="hero-actions">
             <a className="btn primary" href="#projects">
