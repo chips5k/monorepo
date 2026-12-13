@@ -225,6 +225,18 @@ h1 {
   line-height: 1.55;
 }
 
+.cv-content h2:first-child {
+  margin-top: 0;
+}
+
+.cv-content h2 {
+  margin: 2rem 0 0.75rem;
+}
+
+.cv-content h3 {
+  margin: 1.5rem 0 0.5rem;
+}
+
 .cv-content p {
   margin: 0.85rem 0;
 }
