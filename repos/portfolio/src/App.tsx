@@ -31,7 +31,7 @@ const CATEGORIES = [
 const categoryLabel = (key: string) =>
   CATEGORIES.find((c) => c.key === key)?.label ?? key.replace(/-/g, ' ');
 
-const GITHUB_BASE = 'https://github.com/chips5k/chips5k.github.io/tree/main';
+const GITHUB_BASE = 'https://github.com/chips5k/monorepo/tree/main';
 
 // Collapse each Experience role into a native <details> without touching the
 // markdown source: reshape the rendered HTML only. Runs at module scope on a
