@@ -23,7 +23,7 @@ Building on my prior knowledge learnt via the ai-sandbox project. Using Gemini a
 ### Step 1 - demo - single token/character training and streaming
 
 <figure style="margin: 0;">
-  <video controls width="800" preload="metadata" src="https://github.com/user-attachments/assets/65b05d6b-de78-4d2f-b6a2-412215dd19ad">
+  <video controls width="800" preload="metadata" src="./media/demo.mp4">
     <a href="./media/demo.mp4">Watch the demo video.</a>
   </video>
   <figcaption><em>Figure 1: Step 1 - Real-time token streaming demonstration with single token/character.</em></figcaption>

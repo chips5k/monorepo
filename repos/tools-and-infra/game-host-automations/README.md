@@ -39,8 +39,8 @@ Dedicated game servers can get expensive if left running 24/7. This solution hos
 
 1. Enable `ufw` firewall and allow the game ports listed above (`sudo ufw allow <port>/udp`).
 2. Install LinuxGSM following recommendations (one system user per game server):
-   - **Valheim**: Follow [LinuxGSM vhserver setup](https://linuxgsm.com/lgsm/vhserver/) under user `vhserver`.
-   - **Barotrauma**: Follow [LinuxGSM btserver setup](https://linuxgsm.com/lgsm/btserver/) under user `btserver`.
+   - **Valheim**: Follow [LinuxGSM vhserver setup](https://linuxgsm.com/servers/vhserver/) under user `vhserver`.
+   - **Barotrauma**: Follow [LinuxGSM btserver setup](https://linuxgsm.com/servers/btserver/) under user `btserver`.
    - **Don't Starve Together**: Follow multi-shard configuration in [DST Server Guide](./DSTServer.md) under user `dstserver`.
 3. Set system timezone:
    ```bash
