@@ -250,6 +250,11 @@ h1 {
   margin: 0;
 }
 
+.cv-content summary h3 .role {
+  font-weight: 400;
+  color: var(--muted);
+}
+
 .cv-content p {
   margin: 0.85rem 0;
 }

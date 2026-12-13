@@ -37,10 +37,15 @@ const collapseExperience = (html: string): string => {
   const sectionEnd = end === -1 ? html.length : end;
   const collapsed = html
     .slice(start, sectionEnd)
-    .replace(
-      /<h3>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h[23]|\s*$)/g,
-      '<details><summary><h3>$1</h3></summary>$2</details>',
-    );
+    .replace(/<h3>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h[23]|\s*$)/g, (_, title: string, body: string) => {
+      // Company | role, dates: keep the tail visually secondary.
+      const pipe = title.indexOf(' | ');
+      const summary =
+        pipe === -1
+          ? title
+          : `${title.slice(0, pipe)}<span class="role">${title.slice(pipe)}</span>`;
+      return `<details><summary><h3>${summary}</h3></summary>${body}</details>`;
+    });
   return html.slice(0, start) + collapsed + html.slice(sectionEnd);
 };
 
