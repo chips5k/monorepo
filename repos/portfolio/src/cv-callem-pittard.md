@@ -86,18 +86,15 @@ _Tech: ASP.Net Classic, JavaScript, HTML, CSS, 3dsMax, Flash, ActionScript, Phot
 
 ## Skills
 
-**Frontend:** React, React Native, TypeScript, JavaScript, Node.js, Material UI, Storybook, Cypress, Playwright
-
-**Backend and data:** Go, Java, C\#, PHP, Python, REST, GraphQL, PostgreSQL, MySQL, DynamoDB
-
-**Cloud and platform:** AWS, GCP, Azure, Kubernetes, Docker, Terraform, GitOps, Buildkite, GitHub Actions, Containers
-
-**Reliability:** SRE, incident management, blameless postmortems, Grafana, Prometheus, OpenTelemetry, Datadog, Splunk
+- **Frontend:** React, React Native, TypeScript, JavaScript, Node.js, Material UI, Storybook, Cypress, Playwright
+- **Backend and data:** Go, Java, C\#, PHP, Python, REST, GraphQL, PostgreSQL, MySQL, DynamoDB
+- **Cloud and platform:** AWS, GCP, Azure, Kubernetes, Docker, Terraform, GitOps, Buildkite, GitHub Actions, Containers
+- **Reliability:** SRE, incident management, blameless postmortems, Grafana, Prometheus, OpenTelemetry, Datadog, Splunk
 
 ## Education and projects
 
-**Bachelor of Technology** \- RMIT University (2018), part-time while working full-time.  
-**Certificate IV in Multimedia** \- QANTM.  
-**Train Small Groups** \- Charles Darwin University.
+- **Bachelor of Technology** \- RMIT University (2018), part-time while working full-time.
+- **Certificate IV in Multimedia** \- QANTM.
+- **Train Small Groups** \- Charles Darwin University.
 
-**Personal projects/interests:** game development, 3D/2D animation and artificial intelligence, a neural network in Go, a small LLM in Python and an LLM-driven game sandbox, 2D physics, shaders and 3D modelling.
+- **Personal projects/interests:** game development, 3D/2D animation and artificial intelligence, a neural network in Go, a small LLM in Python and an LLM-driven game sandbox, 2D physics, shaders and 3D modelling.
