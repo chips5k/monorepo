@@ -31,13 +31,6 @@ export const HomeView = (props) => (
             Get Started
           </a>
           <a
-            className="button button--info button--extra-large"
-            style={{ float: 'left', marginTop: '0.5rem' }}
-            onClick={props.onWatchTutorialClick}
-          >
-            Video Walkthrough
-          </a>
-          <a
             className="button button--alt button--extra-large"
             style={{ float: 'left', marginTop: '0.5rem' }}
             onClick={props.onViewHelpClick}

@@ -36,15 +36,6 @@ class NavSidebar extends Component {
 
               <a
                 href=""
-                onClick={this.props.onLinkClick.bind(null, '/video')}
-                className={this.determineClass('/video')}
-              >
-                <i className="nav-sidebar__item-icon fa fa-video-camera" />{' '}
-                <span className="nav-sidebar__item-label">Video Walkthrough</span>
-              </a>
-
-              <a
-                href=""
                 onClick={this.props.onLinkClick.bind(null, '/help')}
                 className={this.determineClass('/help')}
               >
