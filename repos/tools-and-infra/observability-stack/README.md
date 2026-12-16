@@ -6,7 +6,13 @@ Self hosted observability stack to demonstrate and experiment with various obser
 
 Approximates a production topology locally with containerized services (Go, Python, Node.js) and an observability stack to test alert rules, SLOs, and telemetry scraping.
 
-two implementations are provided, initial is in docker-compose and currently working on a more comprehensive kubernetes setup via KIND.
+two implementations are provided: the original docker-compose stack (frozen — kept for reference, no longer the focus) and a Kubernetes setup via KIND, which is the active platform the scenario playground builds on.
+
+## Scenario playground (planning)
+
+The stack is evolving into a local SRE incident playground: paged on realistic failure
+modes, diagnose with kubectl/ArgoCD/PromQL/AWS CLI, restore, write a postmortem, ship
+durable fixes. The spec and per-scenario plans live in [plans/](plans/).
 
 ## Docker-Compose based observability stack
 
