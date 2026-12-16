@@ -49,4 +49,5 @@ Before finishing changes, run the relevant checks from `chips5k.github.io/`:
 - `moon run root:lint`
 - `moon ci` (or `moon run <project>:build` / `typecheck` / `test` for touched projects)
 - `pnpm audit --audit-level=high` if dependencies changed
-- Conventional commits (`commitlint.config.mjs` scopes: `portfolio`, `repos`, `ci`, `deps`, `security`, `docs`, `root`)
+- Conventional commits — scope by subrepo name (e.g. `observability-stack`) or category
+  (`repos`, `portfolio`, `ci`, `deps`, `security`, `docs`, `root`); scopes are free-form.
